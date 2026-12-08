@@ -3,35 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IELTS Writing 6.5: Viết đúng và đủ, không cần cầu kì</title>
+  <title>IELTS Study Space — Writing 6.5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f5f1;
+      --bg: #fbfbfa;
       --surface: #ffffff;
-      --subtle: #efede7;
-      --line: #e4e1d9;
-      --line-strong: #d2cec4;
+      --line: #eaeae5;
+      --line-strong: #dadad3;
 
-      --ink: #111111;
-      --ink-2: #4b4a46;
-      --ink-3: #7d7b75;
+      --ink: #161615;
+      --ink-2: #5c5c58;
+      --ink-3: #8c8c86;
 
-      --green-bg: #dff2e4;
-      --green-fg: #1b6f39;
-
-      --red-bg: #fae2e2;
-      --red-fg: #ad3232;
+      --green: #22864b;
 
       --sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       background: var(--bg);
@@ -44,1030 +37,868 @@
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
-      font-size: 15.5px;
-      line-height: 1.62;
+      font-size: 15px;
+      line-height: 1.5;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
 
-    ::selection {
-      background: #111111;
-      color: #ffffff;
+    ::selection { background: #161615; color: #ffffff; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+
+    /* Top bar matching reference */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    :focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    .sheet {
-      max-width: 860px;
+    .topbar-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 42px 28px 72px;
-    }
-
-    /* Top strip */
-    .meta-bar {
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 34px;
     }
 
-    .brand {
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
+    .search-form {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
     }
 
-    .meta-tags {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
       color: var(--ink-3);
-      text-align: right;
+      pointer-events: none;
     }
 
-    /* Hero */
-    .hero {
-      padding-bottom: 34px;
-      border-bottom: 1px solid var(--line);
+    .search-input {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.87rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 66px 8px 36px;
+      min-block-size: 38px;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .search-input::placeholder { color: var(--ink-3); }
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--line-strong);
+    }
+
+    .kbd-group {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .kbd {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-3);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 5px;
+      line-height: 1.4;
+    }
+
+    .top-status {
+      font-size: 0.81rem;
+      color: var(--ink-3);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 34px 28px 72px;
+    }
+
+    /* Title + Filter row */
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.4rem, 5.8vw, 3.8rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.04em;
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
       color: var(--ink);
     }
 
-    .hero-sub {
-      margin: 10px 0 0;
-      font-size: clamp(1.25rem, 2.9vw, 1.9rem);
-      font-weight: 400;
-      line-height: 1.28;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    /* Section block */
-    .block {
-      padding: 38px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .block:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .block-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .num {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .block-head h2 {
-      margin: 0 0 6px;
-      font-size: clamp(1.26rem, 2.5vw, 1.52rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .block-head p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--ink-2);
-      max-width: 64ch;
-    }
-
-    .sub-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 24px 0 12px;
-    }
-
-    /* Pills */
-    .pill {
-      display: inline-block;
-      font-size: 0.71rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .pill.bad { background: var(--red-bg); color: var(--red-fg); }
-    .pill.good { background: var(--green-bg); color: var(--green-fg); }
-    .pill.neutral { background: var(--subtle); color: var(--ink-2); }
-
-    /* Block 1: Formula + 3 sentence comparison */
-    .formula-row {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-
-    .panel-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      margin-bottom: 12px;
-    }
-
-    .eq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .eq-box {
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.85rem;
-    }
-
-    .eq-box.focus {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .eq-box span {
-      font-weight: 500;
-    }
-
-    .eq-box strong {
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .length-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .len-card {
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 12px;
-      background: var(--bg);
-    }
-
-    .len-card.best {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .len-card b {
-      display: block;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 2px;
-    }
-
-    .len-card small {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--ink-2);
-      line-height: 1.4;
-      margin-bottom: 8px;
-    }
-
-    .len-card.best small {
-      color: #d0cec8;
-    }
-
-    .compare-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .compare-row {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 15px 18px;
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .compare-row.good-row {
-      border-color: var(--ink);
-    }
-
-    .compare-meta {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .compare-meta span.lbl {
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .en-line {
-      margin: 0 0 5px;
-      font-size: 0.92rem;
-      color: var(--ink);
-      line-height: 1.55;
-    }
-
-    .en-line b {
-      background: var(--green-bg);
-      color: var(--green-fg);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    .vi-why {
-      margin: 0;
-      font-size: 0.82rem;
-      color: var(--ink-2);
-    }
-
-    /* Block 2: AI 4-step workflow */
-    .steps-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: 84px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .step-card.highlight {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .step-badge {
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--ink-2);
-      background: var(--subtle);
-      border-radius: 8px;
-      padding: 6px 8px;
-      text-align: center;
-      line-height: 1.35;
-    }
-
-    .step-card.highlight .step-badge {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
-
-    .step-card h3 {
-      margin: 0 0 5px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .step-card.highlight h3 {
-      color: #ffffff;
-    }
-
-    .step-card p {
-      margin: 0;
-      font-size: 0.89rem;
-      color: var(--ink-2);
-      line-height: 1.58;
-    }
-
-    .step-card.highlight p {
-      color: #d6d4ce;
-    }
-
-    .draft-box {
-      margin-top: 10px;
-      padding: 11px 14px;
-      background: var(--bg);
-      border: 1px dashed var(--line-strong);
-      border-radius: 8px;
-      font-size: 0.86rem;
-      color: var(--ink);
-      line-height: 1.58;
-    }
-
-    .draft-box em {
-      font-style: normal;
-      font-weight: 700;
-      background: var(--subtle);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    .chips-inline {
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
     }
 
-    .vocab-chip {
-      font-size: 0.82rem;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 5px 10px;
-      color: var(--ink-2);
-    }
-
-    .vocab-chip code {
-      font-family: var(--mono);
+    .filter-pill {
+      font-family: var(--sans);
       font-size: 0.8rem;
-      color: var(--ink);
       font-weight: 500;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      min-block-size: 33px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
 
-    /* Copyable prompt inside step 2 */
-    .prompt-box {
-      margin-top: 12px;
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--bg);
+    .filter-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
     }
 
-    .prompt-top {
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Section labels */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .count-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: #f1f1ed;
+      border-radius: 6px;
+      padding: 2px 7px;
+    }
+
+    /* FOLDERS ROW (Signature folder-tab silhouette from reference) */
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .folder-link {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding-top: 14px;
+      transition: transform 0.18s ease;
+    }
+
+    .folder-link:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Folder back ear */
+    .folder-tab {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44%;
+      height: 26px;
+      border-radius: 14px 18px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+    }
+
+    .folder-body {
+      position: relative;
+      border-radius: 0 16px 16px 16px;
+      padding: 22px 20px 18px;
+      min-height: 146px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid transparent;
+      box-shadow: 0 6px 20px rgba(22, 22, 21, 0.04);
+      transition: box-shadow 0.18s ease;
+    }
+
+    .folder-link:hover .folder-body {
+      box-shadow: 0 12px 28px rgba(22, 22, 21, 0.08);
+    }
+
+    /* Pastel Folder Themes (matching reference lavender, sky, peach) */
+    .folder-lavender .folder-tab { background: #e6e0f8; border-color: #dcd4f5; }
+    .folder-lavender .folder-body {
+      background: linear-gradient(180deg, #f3f0fc 0%, #ede8fa 100%);
+      border-color: #e2dbf6;
+    }
+
+    .folder-sky .folder-tab { background: #dceefa; border-color: #cde4f6; }
+    .folder-sky .folder-body {
+      background: linear-gradient(180deg, #eff7fd 0%, #e6f2fb 100%);
+      border-color: #d6e9f8;
+    }
+
+    .folder-sand .folder-tab { background: #f4e4d1; border-color: #ebd6be; }
+    .folder-sand .folder-body {
+      background: linear-gradient(180deg, #fbf4eb 0%, #f7ebdc 100%);
+      border-color: #eedcc7;
+    }
+
+    .folder-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 12px;
-      background: var(--subtle);
-      border-bottom: 1px solid var(--line);
     }
 
-    .prompt-top span.title {
-      font-size: 0.78rem;
-      font-weight: 700;
+    .folder-title {
+      font-family: var(--mono);
+      font-size: 0.96rem;
+      font-weight: 500;
       color: var(--ink);
+      letter-spacing: -0.02em;
     }
 
-    .copy-wrap {
-      display: inline-flex;
+    .folder-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(22, 22, 21, 0.08);
+      display: grid;
+      place-items: center;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+
+    .folder-desc {
+      font-size: 0.81rem;
+      color: var(--ink-2);
+      margin: 6px 0 18px;
+      line-height: 1.45;
+    }
+
+    .folder-foot {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--ink-2);
     }
 
-    .copy-btn {
+    .folder-tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: var(--sans);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: var(--ink);
-      border: 1px solid var(--ink);
+      background: rgba(255, 255, 255, 0.76);
+      padding: 3px 9px;
       border-radius: 999px;
-      padding: 4px 12px;
-      min-block-size: 28px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .copy-btn:hover { opacity: 0.85; }
-    .copy-btn[data-copied] { background: var(--green-fg); border-color: var(--green-fg); }
-    .copy-btn[data-failed] { background: var(--red-fg); border-color: var(--red-fg); }
-    .copy-btn .icon-check { display: none; }
-    .copy-btn[data-copied] .icon-copy { display: none; }
-    .copy-btn[data-copied] .icon-check { display: inline; }
-
-    .copy-tip {
-      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--green-fg);
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
-    .copy-btn[data-copied] + .copy-tip,
-    .copy-btn[data-failed] + .copy-tip { opacity: 1; }
-    .copy-btn[data-failed] + .copy-tip { color: var(--red-fg); }
-
-    .prompt-text {
-      margin: 0;
-      padding: 12px 14px;
-      font-family: var(--sans);
-      font-size: 0.84rem;
-      line-height: 1.58;
-      color: var(--ink);
-      white-space: pre-wrap;
-    }
-
-    .tip-strip {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--subtle);
-      font-size: 0.86rem;
-      color: var(--ink-2);
-    }
-
-    .tip-strip strong {
+      font-size: 0.72rem;
       color: var(--ink);
     }
 
-    /* Block 3: Lego 4 sentences + 6 keys */
-    .lego-list {
+    /* CARDS GRID (Signature notched cards from reference) */
+    .cards-grid {
       display: grid;
-      gap: 9px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .lego-item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 14px 16px;
-      display: grid;
-      grid-template-columns: 155px 1fr;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .lego-left strong {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .lego-left span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--ink-3);
-      margin-top: 2px;
-    }
-
-    .lego-right {
+    .doc-card {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(22, 22, 21, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .doc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: 0 14px 32px rgba(22, 22, 21, 0.08);
+    }
+
+    .doc-card[hidden] { display: none; }
+
+    /* Atmospheric top cover */
+    .card-cover {
+      height: 102px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-cover svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Notched white card body overlapping cover */
+    .card-body {
+      position: relative;
+      margin-top: -22px;
+      background: var(--surface);
+      border-radius: 18px 18px 0 0;
+      padding: 16px 18px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-action {
+      position: absolute;
+      top: -15px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 3px 10px rgba(22, 22, 21, 0.07);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .doc-card:hover .card-action {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .card-meta {
+      font-size: 0.74rem;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
       gap: 6px;
+      margin-bottom: 6px;
     }
 
-    .starter {
+    .card-meta .live {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
       font-family: var(--mono);
-      font-size: 0.8rem;
-      background: var(--bg);
-      border: 1px solid var(--line);
+      font-size: 0.94rem;
+      font-weight: 500;
       color: var(--ink);
-      padding: 5px 9px;
-      border-radius: 7px;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
     }
 
-    .keys-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .key-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 13px 15px;
-    }
-
-    .key-card strong {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--ink);
-      margin-bottom: 3px;
-    }
-
-    .key-card span {
-      display: block;
-      font-size: 0.8rem;
+    .card-sub {
+      margin: 0 0 16px;
+      font-size: 0.81rem;
       color: var(--ink-2);
-      line-height: 1.42;
+      line-height: 1.48;
     }
 
-    /* Block 4: 3-topic proof */
-    .three-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .topic-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-
-    .topic-head {
+    .card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--ink);
+      padding-top: 12px;
+      border-top: 1px solid #f2f2ee;
     }
 
-    .topic-head span {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-      font-weight: 500;
-    }
-
-    .topic-text {
-      margin: 0;
-      font-size: 0.85rem;
-      line-height: 1.66;
+    .card-pill {
+      font-size: 0.71rem;
+      font-weight: 600;
       color: var(--ink-2);
+      background: #f4f4f0;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .swap {
-      background: #eae7de;
+    .card-open {
+      font-size: 0.77rem;
+      font-weight: 600;
       color: var(--ink);
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
     }
 
-    .footnote-bar {
-      margin-top: 16px;
-      padding: 14px 16px;
+    /* Search jump banner when user types a specific phrase */
+    .search-jump {
+      margin-top: 18px;
+      padding: 14px 18px;
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-size: 0.86rem;
       color: var(--ink-2);
-      line-height: 1.58;
     }
 
-    .footnote-bar strong {
-      color: var(--ink);
+    .search-jump[hidden] { display: none; }
+
+    .jump-btn {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    @media (max-width: 740px) {
-      .sheet {
-        padding: 26px 16px 52px;
-      }
-      .meta-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        margin-bottom: 24px;
-      }
-      .meta-tags { text-align: left; }
-      .formula-row,
-      .compare-row,
-      .step-card,
-      .lego-item,
-      .three-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .step-badge {
-        justify-self: start;
-      }
-      .keys-grid {
+    @media (max-width: 900px) {
+      .folders-grid, .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media print {
-      body { background: #ffffff; }
-      .sheet { max-width: 100%; padding: 10px; }
-      .copy-wrap { display: none; }
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 10px 16px; }
+      .top-status { display: none; }
+      .workspace { padding: 24px 16px 56px; }
+      .folders-grid, .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .folder-body { min-height: 124px; }
     }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <div class="meta-bar">
-      <div class="brand">ielts.writing</div>
-      <div class="meta-tags">TARGET 6.5 &nbsp;/&nbsp; DÙNG AI ĐÚNG CÁCH &nbsp;/&nbsp; KHUNG XẾP LEGO</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <form class="search-form" id="search-form" role="search">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="dash-search" class="search-input" placeholder="Tìm tài liệu hoặc gõ từ khóa tra sổ câu..." autocomplete="off">
+        <span class="kbd-group" aria-hidden="true">
+          <span class="kbd">⌘</span>
+          <span class="kbd">K</span>
+        </span>
+      </form>
+      <div class="top-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>IELTS Writing Target 6.5</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="header-row">
+      <h1>IELTS Study Space</h1>
+      <div class="filter-bar" role="group" aria-label="Lọc tài liệu">
+        <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="filter-pill" data-filter="core" aria-pressed="false">Tài liệu chính</button>
+        <button type="button" class="filter-pill" data-filter="shortcut" aria-pressed="false">Tra nhanh theo mục</button>
+      </div>
     </div>
 
-    <header class="hero">
-      <h1>Writing 6.5</h1>
-      <p class="hero-sub">Viết đúng và đủ, không cần cầu kì</p>
-    </header>
-
-    <!-- 1 -->
-    <section class="block" aria-labelledby="s1">
-      <div class="block-head">
-        <div class="num" aria-hidden="true">1</div>
-        <div>
-          <h2 id="s1">Hiểu đúng 6.5: không cần viết dài, không cần từ khó</h2>
-          <p>
-            Bài Writing chấm 4 tiêu chí ngang nhau. Từ mức 4.5, đừng cố nhồi từ hiếm C2 để kéo điểm Từ vựng (rất dễ sai nghĩa). Đường an toàn nhất là giữ Từ vựng &amp; Ngữ pháp chắc 6.0, rồi kéo 2 điểm tư duy (Trả lời đúng đề + Mạch lạc) lên 7.0.
-          </p>
-        </div>
+    <!-- FOLDERS -->
+    <section aria-labelledby="h-folders">
+      <div class="sec-head">
+        <h2 id="h-folders">Thư mục</h2>
+        <span class="count-badge">3</span>
       </div>
 
-      <div class="formula-row">
-        <div class="panel">
-          <div class="panel-title">Công thức chấm điểm dễ đạt 6.5 nhất</div>
-          <div class="eq-grid">
-            <div class="eq-box focus"><span>Trả lời đúng đề</span><strong>7.0</strong></div>
-            <div class="eq-box focus"><span>Mạch lạc, rõ ý</span><strong>7.0</strong></div>
-            <div class="eq-box"><span>Từ vựng phổ thông</span><strong>6.0</strong></div>
-            <div class="eq-box"><span>Ngữ pháp cơ bản</span><strong>6.0</strong></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title">Độ dài đẹp cho Task 2</div>
-          <div class="length-pair">
-            <div class="len-card">
-              <b>350–400 từ</b>
-              <small>Dễ thiếu giờ, lan man và dính thêm lỗi ngữ pháp.</small>
-              <span class="pill bad">Không nên</span>
-            </div>
-            <div class="len-card best">
-              <b>260–290 từ</b>
-              <small>Vừa đủ phát triển ý, còn 5 phút cuối rà lại lỗi.</small>
-              <span class="pill good">Chuẩn 6.5</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sub-label">So sánh 3 cách viết cùng một ý để thấy chuẩn 6.5 đơn giản tới mức nào</div>
-      <div class="compare-list">
-        <div class="compare-row">
-          <div class="compare-meta">
-            <span class="lbl">Toàn câu đơn cụt</span>
-            <span class="pill neutral">Dừng ở 5.5</span>
-          </div>
-          <div>
-            <p class="en-line">Working from home is good. People save time. They do not go to the office. They can stay with their family.</p>
-            <p class="vi-why">Đúng ý nhưng các câu rời rạc, thiếu từ nối nguyên nhân và kết quả.</p>
-          </div>
-        </div>
-
-        <div class="compare-row">
-          <div class="compare-meta">
-            <span class="lbl">Cố nhồi từ khó C2</span>
-            <span class="pill bad">Dễ tụt 5.5–6.0</span>
-          </div>
-          <div>
-            <p class="en-line">The proliferation of remote working paradigms unequivocally precipitates substantial temporal conservation for metropolitan employees.</p>
-            <p class="vi-why">Nghe gượng, cực dễ dùng sai sắc thái từ trong phòng thi và mất điểm tự nhiên.</p>
-          </div>
-        </div>
-
-        <div class="compare-row good-row">
-          <div class="compare-meta">
-            <span class="lbl">Đúng chuẩn 6.5</span>
-            <span class="pill good">Đạt 6.5</span>
-          </div>
-          <div>
-            <p class="en-line">Working from home allows employees to save a great deal of time <b>because</b> they no longer have to commute to the office every day<b>, which</b> gives them more energy for their families.</p>
-            <p class="vi-why">Toàn từ quen mặt (allows, save time, commute, energy). Chỉ nối thêm <strong>because</strong> và mệnh đề <strong>, which</strong> là đủ mềm và đạt chuẩn 6.5.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2 -->
-    <section class="block" aria-labelledby="s2">
-      <div class="block-head">
-        <div class="num" aria-hidden="true">2</div>
-        <div>
-          <h2 id="s2">Đổi cách dùng AI: quy trình 4 bước (15 phút cho 1 đoạn)</h2>
-          <p>
-            Đưa đề cho AI viết trước làm não chỉ đọc thụ động nên vào phòng thi sẽ trắng giấy. Hãy đảo ngược quy trình: mỗi lần chỉ tập viết đúng <strong>1 đoạn thân bài 4–5 câu</strong> (chưa cần viết cả bài 250 từ).
-          </p>
-        </div>
-      </div>
-
-      <div class="steps-list">
-        <div class="step-card">
-          <div class="step-badge">Bước 1<br>5 phút</div>
-          <div>
-            <h3>Tự viết nháp khi tắt AI</h3>
-            <p>Chấp nhận viết xấu và câu đơn giản. Chỗ nào bí từ tiếng Anh thì gõ thẳng tiếng Việt trong ngoặc để không bị đứt mạch nghĩ.</p>
-            <div class="draft-box">
-              Working from home is good because people save time. They don't need to go to office so they don't meet <em>(tắc đường)</em>. For example, many workers spend 2 hours every day to <em>(đi lại)</em>. So they have more time for family.
-            </div>
-          </div>
-        </div>
-
-        <div class="step-card">
-          <div class="step-badge">Bước 2<br>2 phút</div>
-          <div>
-            <h3>Dán vào AI kèm lệnh "khóa band 6.0"</h3>
-            <p>Không để AI viết bài mẫu 8.0 quá tầm tay. Bắt AI giữ nguyên ý của bạn và chỉ nâng lên đúng tầm 5.5–6.0.</p>
-
-            <div class="prompt-box">
-              <div class="prompt-top">
-                <span class="title">Câu lệnh mẫu (copy dùng hằng ngày)</span>
-                <span class="copy-wrap">
-                  <button type="button" class="copy-btn" command="--copy" commandfor="prompt-lock" aria-label="Sao chép câu lệnh khóa band 6.0">
-                    <svg class="icon-copy" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                    <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span>Sao chép</span>
-                  </button>
-                  <span class="copy-tip" role="status"></span>
+      <div class="folders-grid">
+        <a class="folder-link folder-lavender" href="./guide.html">
+          <div class="folder-tab" aria-hidden="true"></div>
+          <div class="folder-body">
+            <div>
+              <div class="folder-top">
+                <span class="folder-title">Phương pháp 6.5</span>
+                <span class="folder-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                 </span>
               </div>
-              <pre class="prompt-text" id="prompt-lock">Tôi đang ở mức IELTS 4.5 và chỉ cần viết chắc ở mức 5.5 đến 6.0. Dựa trên đoạn nháp dưới đây, hãy giúp tôi 3 việc:
-1. Đổi các từ tiếng Việt trong ngoặc sang từ tiếng Anh phổ thông, dễ nhớ.
-2. Sửa lỗi ngữ pháp và viết lại đoạn này tự nhiên hơn ở đúng mức band 6.0. Giữ nguyên ý của tôi, không thêm ý mới, cấm dùng từ vựng quá khó hay câu quá cầu kì.
-3. Chỉ ra tối đa 3 lỗi quan trọng nhất để lần sau tôi tránh lặp lại.</pre>
+              <p class="folder-desc">Công thức 7+7+6+6, cách dùng AI 4 bước &amp; khung xếp Lego.</p>
+            </div>
+            <div class="folder-foot">
+              <span class="folder-tag">Đọc trước</span>
+              <span>4 phần</span>
             </div>
           </div>
-        </div>
+        </a>
 
-        <div class="step-card">
-          <div class="step-badge">Bước 3<br>2 phút</div>
-          <div>
-            <h3>Ghi sổ tối đa 2 đến 3 cụm từ từ bản sửa</h3>
-            <p>Không chép danh sách 20 từ mới vì não sẽ quên hết. Ví dụ từ đoạn trên chỉ nhặt đúng 3 cụm dùng đi dùng lại được nhiều lần:</p>
-            <div class="chips-inline">
-              <span class="vocab-chip"><code>traffic jams</code> (tắc đường)</span>
-              <span class="vocab-chip"><code>commute</code> (đi lại hằng ngày)</span>
-              <span class="vocab-chip"><code>spend time doing sth</code> (dành thời gian làm gì)</span>
+        <a class="folder-link folder-sky" href="./phrasebook.html">
+          <div class="folder-tab" aria-hidden="true"></div>
+          <div class="folder-body">
+            <div>
+              <div class="folder-top">
+                <span class="folder-title">Sổ khung câu</span>
+                <span class="folder-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </span>
+              </div>
+              <p class="folder-desc">Tra nhanh mẫu mở bài, thân bài, nối câu, Map &amp; Process.</p>
+            </div>
+            <div class="folder-foot">
+              <span class="folder-tag">Tra khi viết</span>
+              <span>113 mẫu</span>
             </div>
           </div>
-        </div>
+        </a>
 
-        <div class="step-card highlight">
-          <div class="step-badge">Bước 4<br>3 phút</div>
-          <div>
-            <h3>Tắt màn hình AI và tự viết lại bằng tay</h3>
-            <p>Đây là bước quyết định giúp đi thi không cần AI. Không nhìn bản sửa, tự viết lại đúng đoạn đó một lần nữa. Tự nhớ và viết lại được khoảng 80% là kiến thức đã chuyển thành phản xạ thật của bạn.</p>
+        <a class="folder-link folder-sand" href="./phrasebook.html?tab=phrases">
+          <div class="folder-tab" aria-hidden="true"></div>
+          <div class="folder-body">
+            <div>
+              <div class="folder-top">
+                <span class="folder-title">Cụm từ &amp; Đổi từ</span>
+                <span class="folder-arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </span>
+              </div>
+              <p class="folder-desc">48 collocations chuẩn 6.5 cho 8 chủ đề kinh điển.</p>
+            </div>
+            <div class="folder-foot">
+              <span class="folder-tag">8 chủ đề</span>
+              <span>48 cụm</span>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <div class="tip-strip">
-        <strong>Mẹo khi nhìn đề bị bí ý hoàn toàn:</strong> Chỉ hỏi AI bằng tiếng Việt <em>"Cho tôi 2 lý do đơn giản bằng tiếng Việt cho đề này, giống cách người bình thường nói chuyện."</em> Đọc ý tiếng Việt xong rồi tự xoay sang tiếng Anh ở Bước 1, tuyệt đối không để AI viết câu tiếng Anh hộ.
+        </a>
       </div>
     </section>
 
-    <!-- 3 -->
-    <section class="block" aria-labelledby="s3">
-      <div class="block-head">
-        <div class="num" aria-hidden="true">3</div>
-        <div>
-          <h2 id="s3">Đổi từ học thuộc bài sang học khung (xếp Lego)</h2>
-          <p>
-            Đừng cố học thuộc từng bài mẫu lẻ vì đề thi thật chắc chắn sẽ đổi chủ đề. Writing Task 2 dùng chung một khung lắp ghép 4 câu; đổi đề thì chỉ đổi ruột ý tưởng.
-          </p>
-        </div>
+    <!-- DOCUMENT CARDS -->
+    <section aria-labelledby="h-docs">
+      <div class="sec-head">
+        <h2 id="h-docs">Tài liệu &amp; Lối tắt</h2>
+        <span class="count-badge" id="docs-count">6</span>
       </div>
 
-      <div class="sub-label">Khung 4 câu cho gần như mọi đoạn thân bài</div>
-      <div class="lego-list">
-        <div class="lego-item">
-          <div class="lego-left">
-            <strong>Câu 1 · Ý chính</strong>
-            <span>Chỉ nêu đúng 1 lý do</span>
+      <div class="cards-grid" id="cards-grid">
+        <!-- Card 1 -->
+        <a class="doc-card" href="./guide.html" data-type="core" data-search="phuong phap writing 6.5 cong thuc ai 4 buoc khung lego khong cau ki">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3c5478"/>
+                  <stop offset="55%" stop-color="#6b84a8"/>
+                  <stop offset="100%" stop-color="#c9a89a"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="120" fill="url(#g1)"/>
+              <ellipse cx="90" cy="95" rx="130" ry="38" fill="#e9c8b6" fill-opacity="0.42"/>
+              <ellipse cx="310" cy="82" rx="140" ry="44" fill="#d8e3f2" fill-opacity="0.28"/>
+            </svg>
           </div>
-          <div class="lego-right">
-            <span class="starter">One main benefit / reason of [chủ đề] is that ...</span>
+          <div class="card-body">
+            <span class="card-action" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+            <div>
+              <div class="card-meta"><span>Tài liệu chính</span> · <span class="live">4 phần</span></div>
+              <h3 class="card-title">Phương pháp Writing 6.5</h3>
+              <p class="card-sub">Bản chất điểm 6.5, quy trình dùng AI 4 bước (15p/đoạn) và 1 khung giải 3 đề.</p>
+            </div>
+            <div class="card-foot">
+              <span class="card-pill">Hướng dẫn gốc</span>
+              <span class="card-open">Mở →</span>
+            </div>
           </div>
-        </div>
+        </a>
 
-        <div class="lego-item">
-          <div class="lego-left">
-            <strong>Câu 2 · Giải thích</strong>
-            <span>Trả lời "vì sao lại thế?"</span>
+        <!-- Card 2 -->
+        <a class="doc-card" href="./phrasebook.html" data-type="core" data-search="so khung cau tra cuu 113 mau task 1 task 2 tat ca">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2c3e55"/>
+                  <stop offset="50%" stop-color="#5d7290"/>
+                  <stop offset="100%" stop-color="#9fb4cc"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="120" fill="url(#g2)"/>
+              <circle cx="215" cy="36" r="68" fill="#c7d8ec" fill-opacity="0.22"/>
+              <path d="M0 95 Q130 58 260 85 T400 72 L400 120 L0 120 Z" fill="#ffffff" fill-opacity="0.16"/>
+            </svg>
           </div>
-          <div class="lego-right">
-            <span class="starter">This is because ...</span>
-            <span class="starter">When people ..., they do not need to ...</span>
+          <div class="card-body">
+            <span class="card-action" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+            <div>
+              <div class="card-meta"><span>Tài liệu chính</span> · <span class="live">113 mẫu</span></div>
+              <h3 class="card-title">Sổ khung câu Writing 6.5</h3>
+              <p class="card-sub">Tra cứu tức thì toàn bộ khung câu, từ nối, paraphrase và cụm từ theo chủ đề.</p>
+            </div>
+            <div class="card-foot">
+              <span class="card-pill">Tra cứu đầy đủ</span>
+              <span class="card-open">Mở →</span>
+            </div>
           </div>
-        </div>
+        </a>
 
-        <div class="lego-item">
-          <div class="lego-left">
-            <strong>Câu 3 · Ví dụ</strong>
-            <span>Đời thường, không cần số liệu</span>
+        <!-- Card 3 -->
+        <a class="doc-card" href="./phrasebook.html?tab=intro" data-type="shortcut" data-search="mo bai ket bai task 2 5 dang de opinion discussion problem solution">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#7c6e8c"/>
+                  <stop offset="55%" stop-color="#a695b3"/>
+                  <stop offset="100%" stop-color="#d9c6cf"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="120" fill="url(#g3)"/>
+              <circle cx="310" cy="40" r="60" fill="#f5e6ed" fill-opacity="0.28"/>
+              <ellipse cx="95" cy="100" rx="140" ry="34" fill="#ffffff" fill-opacity="0.18"/>
+            </svg>
           </div>
-          <div class="lego-right">
-            <span class="starter">For example, many students / workers ...</span>
+          <div class="card-body">
+            <span class="card-action" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+            <div>
+              <div class="card-meta"><span>Lối tắt Task 2</span> · <span class="live">8 mẫu</span></div>
+              <h3 class="card-title">Mở bài 5 dạng đề</h3>
+              <p class="card-sub">Mẫu 2 câu mở bài cho Opinion, Thảo luận 2 mặt, Lợi-Hại, Giải pháp &amp; 2 câu hỏi.</p>
+            </div>
+            <div class="card-foot">
+              <span class="card-pill">Mục 1 · Sổ câu</span>
+              <span class="card-open">Xem →</span>
+            </div>
           </div>
-        </div>
+        </a>
 
-        <div class="lego-item">
-          <div class="lego-left">
-            <strong>Câu 4 · Kết quả</strong>
-            <span>Chốt tác động cuối cùng</span>
+        <!-- Card 4 -->
+        <a class="doc-card" href="./phrasebook.html?tab=link" data-type="shortcut" data-search="noi cau ngu phap 6.5 which although despite paraphrase doi tu lap">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4d6d63"/>
+                  <stop offset="55%" stop-color="#7fa093"/>
+                  <stop offset="100%" stop-color="#c9dad0"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="120" fill="url(#g4)"/>
+              <circle cx="80" cy="30" r="56" fill="#e8f3ec" fill-opacity="0.22"/>
+              <path d="M0 88 Q170 50 400 94 L400 120 L0 120 Z" fill="#ffffff" fill-opacity="0.16"/>
+            </svg>
           </div>
-          <div class="lego-right">
-            <span class="starter">As a result, ...</span>
-            <span class="starter">Therefore, ...</span>
+          <div class="card-body">
+            <span class="card-action" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+            <div>
+              <div class="card-meta"><span>Lối tắt Ngữ pháp</span> · <span class="live">9 mẫu</span></div>
+              <h3 class="card-title">Nối câu lên 6.5</h3>
+              <p class="card-sub">Các mẫu ghép câu ăn điểm (, which, Although, Despite, V-ing) gỡ câu cụt 5.5.</p>
+            </div>
+            <div class="card-foot">
+              <span class="card-pill">Mục 3 · Sổ câu</span>
+              <span class="card-open">Xem →</span>
+            </div>
           </div>
-        </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a class="doc-card" href="./phrasebook.html?tab=phrases" data-type="shortcut" data-search="cum tu collocations 8 chu de giao duc cong nghe cong viec suc khoe moi truong giao thong gia dinh chinh phu">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8c6d53"/>
+                  <stop offset="55%" stop-color="#b99778"/>
+                  <stop offset="100%" stop-color="#e7d6c3"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="120" fill="url(#g5)"/>
+              <circle cx="300" cy="85" r="72" fill="#fbf3ea" fill-opacity="0.28"/>
+              <ellipse cx="110" cy="24" rx="95" ry="30" fill="#ffffff" fill-opacity="0.14"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="card-action" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+            <div>
+              <div class="card-meta"><span>Lối tắt Từ vựng</span> · <span class="live">48 cụm</span></div>
+              <h3 class="card-title">Cụm từ 8 chủ đề</h3>
+              <p class="card-sub">Giáo dục, Công nghệ, Công việc, Sức khỏe, Môi trường, Giao thông, Gia đình, Chính phủ.</p>
+            </div>
+            <div class="card-foot">
+              <span class="card-pill">Mục 6 · Sổ câu</span>
+              <span class="card-open">Xem →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a class="doc-card" href="./phrasebook.html?tab=task1-map" data-type="shortcut" data-search="task 1 map ban do process quy trinh bieu do bi dong">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2c333a"/>
+                  <stop offset="55%" stop-color="#525f6b"/>
+                  <stop offset="100%" stop-color="#8b9aa8"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="120" fill="url(#g6)"/>
+              <circle cx="120" cy="90" r="64" fill="#d8e2ec" fill-opacity="0.16"/>
+              <path d="M0 78 Q200 112 400 66 L400 120 L0 120 Z" fill="#ffffff" fill-opacity="0.14"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="card-action" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </span>
+            <div>
+              <div class="card-meta"><span>Lối tắt Task 1</span> · <span class="live">8 mẫu</span></div>
+              <h3 class="card-title">Task 1: Map &amp; Process</h3>
+              <p class="card-sub">Khung câu bị động cho Bản đồ thay đổi, Quy trình sản xuất và biểu đồ số liệu.</p>
+            </div>
+            <div class="card-foot">
+              <span class="card-pill">Mục 8 · Sổ câu</span>
+              <span class="card-open">Xem →</span>
+            </div>
+          </div>
+        </a>
       </div>
 
-      <div class="sub-label">6 chiếc chìa khóa tự nghĩ ý cho mọi đề lạ</div>
-      <div class="keys-grid">
-        <div class="key-card">
-          <strong>1. Thời gian</strong>
-          <span>Có tiết kiệm hay tốn thêm thời gian đi lại, chờ đợi?</span>
-        </div>
-        <div class="key-card">
-          <strong>2. Tiền bạc</strong>
-          <span>Có giảm chi phí sống hay gây áp lực tài chính?</span>
-        </div>
-        <div class="key-card">
-          <strong>3. Sức khỏe &amp; áp lực</strong>
-          <span>Có gây mệt mỏi, ít vận động hay giúp thư giãn?</span>
-        </div>
-        <div class="key-card">
-          <strong>4. Gia đình &amp; bạn bè</strong>
-          <span>Có gần gũi hơn hay giảm giao tiếp trực tiếp?</span>
-        </div>
-        <div class="key-card">
-          <strong>5. Kỹ năng &amp; công việc</strong>
-          <span>Có học nhanh, làm hiệu quả hay dễ xao nhãng?</span>
-        </div>
-        <div class="key-card">
-          <strong>6. Môi trường</strong>
-          <span>Có giảm xe cộ, khói bụi, rác thải cho cộng đồng?</span>
-        </div>
-      </div>
-
-      <div class="tip-strip">
-        <strong>Cách dùng:</strong> Gặp bất kỳ đề nào, chỉ cần tự hỏi bằng tiếng Việt <em>"Chuyện này ảnh hưởng gì đến tiền, thời gian hay sức khỏe?"</em> rồi chọn 2 ý dễ viết tiếng Anh nhất.
-      </div>
-    </section>
-
-    <!-- 4 -->
-    <section class="block" aria-labelledby="s4">
-      <div class="block-head">
-        <div class="num" aria-hidden="true">4</div>
-        <div>
-          <h2 id="s4">Minh họa thật: 1 khung + 1 ý "tiết kiệm thời gian" giải 3 đề khác nhau</h2>
-          <p>
-            Cả 3 đoạn bên dưới đều dùng từ vựng bình thường nhưng bố cục sạch lỗi nên vẫn đạt chắc tay band 6.0. Chỉ thay vài danh từ theo đề (phần bôi đậm), toàn bộ bộ khung câu và mạch logic giữ nguyên.
-          </p>
-        </div>
-      </div>
-
-      <div class="three-grid">
-        <article class="topic-card">
-          <div class="topic-head">Đề 1: Làm việc tại nhà <span>01</span></div>
-          <p class="topic-text">
-            One main benefit of <span class="swap">working from home</span> is that <span class="swap">people</span> can save a lot of time. This is because they do not need to <span class="swap">travel to the office every day or sit in traffic jams</span>. For example, many <span class="swap">office workers</span> spend up to two hours daily just commuting. As a result, they have more time to <span class="swap">rest or stay with their families</span>.
-          </p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-head">Đề 2: Học online <span>02</span></div>
-          <p class="topic-text">
-            One main benefit of <span class="swap">studying online</span> is that <span class="swap">students</span> can save a lot of time. This is because they do not need to <span class="swap">travel to school every day or wait for buses</span>. For example, <span class="swap">university students who live far from campus</span> often spend hours on the road. As a result, they can use that extra time to <span class="swap">review lessons or get more sleep</span>.
-          </p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-head">Đề 3: Mua sắm trực tuyến <span>03</span></div>
-          <p class="topic-text">
-            One main benefit of <span class="swap">online shopping</span> is that <span class="swap">customers</span> can save a lot of time. This is because they do not need to <span class="swap">go to physical stores or wait in long queues</span>. For example, <span class="swap">busy parents</span> can order groceries on their phones in ten minutes. As a result, they have more time for <span class="swap">work and family</span>.
-          </p>
-        </article>
-      </div>
-
-      <div class="footnote-bar">
-        <strong>Mở rộng sang phần còn lại:</strong> Với <strong>Writing Task 1</strong> (160–190 từ), bạn cũng chỉ cần gom khoảng 15 mẫu câu mô tả tăng, giảm, ổn định và so sánh hơn kém để dùng xoay vòng cho mọi biểu đồ. Với <strong>Speaking</strong>, bám khung 3 câu gọn (Trả lời thẳng → Lý do ngắn → 1 ví dụ của bản thân) để không bị bí giữa chừng.
+      <div class="search-jump" id="search-jump" hidden>
+        <span id="jump-text">Muốn tìm thẳng từ khóa này trong 113 mẫu câu?</span>
+        <a class="jump-btn" id="jump-link" href="./phrasebook.html">Tra trong Sổ khung câu →</a>
       </div>
     </section>
   </main>
 
   <script>
     (function () {
-      const timers = new WeakMap();
-      let lastMsg = '';
+      function norm(str) {
+        return (str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .trim();
+      }
 
-      function legacyCopy(text) {
-        const prev = document.activeElement;
-        const field = document.createElement('textarea');
-        field.value = text;
-        field.setAttribute('readonly', '');
-        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0;pointer-events:none';
-        document.body.appendChild(field);
-        field.select();
-        field.setSelectionRange(0, text.length);
-        try { return document.execCommand('copy'); } catch { return false; }
-        finally {
-          field.remove();
-          if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+      const searchForm = document.getElementById('search-form');
+      const searchInput = document.getElementById('dash-search');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+      const cards = Array.from(document.querySelectorAll('.doc-card'));
+      const docsCount = document.getElementById('docs-count');
+      const jumpBox = document.getElementById('search-jump');
+      const jumpText = document.getElementById('jump-text');
+      const jumpLink = document.getElementById('jump-link');
+
+      let activeFilter = 'all';
+
+      function updateView() {
+        const raw = searchInput.value.trim();
+        const q = norm(raw);
+        let visible = 0;
+
+        for (const card of cards) {
+          const typeOk = activeFilter === 'all' || card.dataset.type === activeFilter;
+          const hay = norm((card.dataset.search || '') + ' ' + card.textContent);
+          const qOk = !q || q.split(/\s+/).every((w) => hay.includes(w));
+          const show = typeOk && qOk;
+          card.hidden = !show;
+          if (show) visible++;
+        }
+
+        docsCount.textContent = String(visible);
+
+        if (raw.length > 0) {
+          jumpBox.hidden = false;
+          jumpText.textContent = `Tìm thẳng "${raw}" trong toàn bộ 113 mẫu câu & cụm từ?`;
+          jumpLink.href = `./phrasebook.html?q=${encodeURIComponent(raw)}`;
+        } else {
+          jumpBox.hidden = true;
         }
       }
 
-      function report(btn, ok) {
-        const tip = btn.nextElementSibling;
-        clearTimeout(timers.get(btn));
-        btn.removeAttribute('data-copied');
-        btn.removeAttribute('data-failed');
-        let msg = ok ? 'Đã chép' : 'Lỗi chép';
-        if (msg === lastMsg) msg += '\u00A0';
-        lastMsg = msg;
-        if (tip) tip.textContent = '';
-        void btn.offsetWidth;
-        btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
-        requestAnimationFrame(() => { if (tip) tip.textContent = msg; });
-        timers.set(btn, setTimeout(() => {
-          btn.removeAttribute('data-copied');
-          btn.removeAttribute('data-failed');
-          if (tip) tip.textContent = '';
-        }, 1800));
-      }
-
-      async function runCopy(btn, target) {
-        const text = target ? target.innerText.trim() : '';
-        if (!text) return;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-            report(btn, true);
-            return;
-          }
-          throw new Error('fallback');
-        } catch {
-          report(btn, legacyCopy(text));
-        }
-      }
-
-      if ('CommandEvent' in window) {
-        document.addEventListener('command', (e) => {
-          if (e.command === '--copy') runCopy(e.source, e.target);
-        }, true);
-      } else {
-        document.addEventListener('click', (e) => {
-          if (e.defaultPrevented) return;
-          const btn = e.target.closest('button[command="--copy"]');
-          if (!btn) return;
-          runCopy(btn, document.getElementById(btn.getAttribute('commandfor')));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateView();
         });
-      }
+      });
+
+      searchInput.addEventListener('input', updateView);
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = searchInput.value.trim();
+        if (raw) {
+          window.location.href = `./phrasebook.html?q=${encodeURIComponent(raw)}`;
+        }
+      });
+
+      // Cmd/Ctrl + K shortcut to focus search
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
     })();
   </script>
 </body>

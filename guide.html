@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Writing 6.5: Viết đúng và đủ, không cần cầu kì</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --subtle: #efede7;
+      --line: #e4e1d9;
+      --line-strong: #d2cec4;
+
+      --ink: #111111;
+      --ink-2: #4b4a46;
+      --ink-3: #7d7b75;
+
+      --green-bg: #dff2e4;
+      --green-fg: #1b6f39;
+
+      --red-bg: #fae2e2;
+      --red-fg: #ad3232;
+
+      --sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.62;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 42px 28px 72px;
+    }
+
+    /* Top strip */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .meta-tags {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-align: right;
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .nav-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5.8vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 10px 0 0;
+      font-size: clamp(1.25rem, 2.9vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Section block */
+    .block {
+      padding: 38px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .block-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.26rem, 2.5vw, 1.52rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .block-head p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-2);
+      max-width: 64ch;
+    }
+
+    .sub-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 24px 0 12px;
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill.bad { background: var(--red-bg); color: var(--red-fg); }
+    .pill.good { background: var(--green-bg); color: var(--green-fg); }
+    .pill.neutral { background: var(--subtle); color: var(--ink-2); }
+
+    /* Block 1: Formula + 3 sentence comparison */
+    .formula-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+    }
+
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .eq-box {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .eq-box.focus {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .eq-box span {
+      font-weight: 500;
+    }
+
+    .eq-box strong {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .length-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .len-card {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .len-card.best {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .len-card b {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+
+    .len-card small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .len-card.best small {
+      color: #d0cec8;
+    }
+
+    .compare-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .compare-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .compare-row.good-row {
+      border-color: var(--ink);
+    }
+
+    .compare-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .compare-meta span.lbl {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .en-line {
+      margin: 0 0 5px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .en-line b {
+      background: var(--green-bg);
+      color: var(--green-fg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .vi-why {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    /* Block 2: AI 4-step workflow */
+    .steps-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .step-card.highlight {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .step-badge {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: var(--subtle);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .step-card.highlight .step-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .step-card h3 {
+      margin: 0 0 5px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-card.highlight h3 {
+      color: #ffffff;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .step-card.highlight p {
+      color: #d6d4ce;
+    }
+
+    .draft-box {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: var(--bg);
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.58;
+    }
+
+    .draft-box em {
+      font-style: normal;
+      font-weight: 700;
+      background: var(--subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .chips-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .vocab-chip {
+      font-size: 0.82rem;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 5px 10px;
+      color: var(--ink-2);
+    }
+
+    .vocab-chip code {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Copyable prompt inside step 2 */
+    .prompt-box {
+      margin-top: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .prompt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .prompt-top span.title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      min-block-size: 28px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn[data-copied] { background: var(--green-fg); border-color: var(--green-fg); }
+    .copy-btn[data-failed] { background: var(--red-fg); border-color: var(--red-fg); }
+    .copy-btn .icon-check { display: none; }
+    .copy-btn[data-copied] .icon-copy { display: none; }
+    .copy-btn[data-copied] .icon-check { display: inline; }
+
+    .copy-tip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--green-fg);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .copy-btn[data-copied] + .copy-tip,
+    .copy-btn[data-failed] + .copy-tip { opacity: 1; }
+    .copy-btn[data-failed] + .copy-tip { color: var(--red-fg); }
+
+    .prompt-text {
+      margin: 0;
+      padding: 12px 14px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      line-height: 1.58;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .tip-strip {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--subtle);
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+
+    .tip-strip strong {
+      color: var(--ink);
+    }
+
+    /* Block 3: Lego 4 sentences + 6 keys */
+    .lego-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .lego-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .lego-left strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .lego-left span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .lego-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .starter {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 5px 9px;
+      border-radius: 7px;
+    }
+
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .key-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+
+    .key-card strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .key-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.42;
+    }
+
+    /* Block 4: 3-topic proof */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .topic-head span {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+
+    .topic-text {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.66;
+      color: var(--ink-2);
+    }
+
+    .swap {
+      background: #eae7de;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .footnote-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      font-size: 0.86rem;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .footnote-bar strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 740px) {
+      .sheet {
+        padding: 26px 16px 52px;
+      }
+      .meta-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 24px;
+      }
+      .meta-tags { text-align: left; }
+      .formula-row,
+      .compare-row,
+      .step-card,
+      .lego-item,
+      .three-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .step-badge {
+        justify-self: start;
+      }
+      .keys-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .sheet { max-width: 100%; padding: 10px; }
+      .copy-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="meta-bar">
+      <div class="nav-links">
+        <a class="nav-pill" href="./">← Trang chủ</a>
+        <a class="nav-pill active" href="./guide.html">Phương pháp</a>
+        <a class="nav-pill" href="./phrasebook.html">Sổ khung câu</a>
+      </div>
+      <div class="meta-tags">TARGET 6.5 &nbsp;/&nbsp; DÙNG AI ĐÚNG CÁCH &nbsp;/&nbsp; KHUNG XẾP LEGO</div>
+    </div>
+
+    <header class="hero">
+      <h1>Writing 6.5</h1>
+      <p class="hero-sub">Viết đúng và đủ, không cần cầu kì</p>
+    </header>
+
+    <!-- 1 -->
+    <section class="block" aria-labelledby="s1">
+      <div class="block-head">
+        <div class="num" aria-hidden="true">1</div>
+        <div>
+          <h2 id="s1">Hiểu đúng 6.5: không cần viết dài, không cần từ khó</h2>
+          <p>
+            Bài Writing chấm 4 tiêu chí ngang nhau. Từ mức 4.5, đừng cố nhồi từ hiếm C2 để kéo điểm Từ vựng (rất dễ sai nghĩa). Đường an toàn nhất là giữ Từ vựng &amp; Ngữ pháp chắc 6.0, rồi kéo 2 điểm tư duy (Trả lời đúng đề + Mạch lạc) lên 7.0.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-row">
+        <div class="panel">
+          <div class="panel-title">Công thức chấm điểm dễ đạt 6.5 nhất</div>
+          <div class="eq-grid">
+            <div class="eq-box focus"><span>Trả lời đúng đề</span><strong>7.0</strong></div>
+            <div class="eq-box focus"><span>Mạch lạc, rõ ý</span><strong>7.0</strong></div>
+            <div class="eq-box"><span>Từ vựng phổ thông</span><strong>6.0</strong></div>
+            <div class="eq-box"><span>Ngữ pháp cơ bản</span><strong>6.0</strong></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Độ dài đẹp cho Task 2</div>
+          <div class="length-pair">
+            <div class="len-card">
+              <b>350–400 từ</b>
+              <small>Dễ thiếu giờ, lan man và dính thêm lỗi ngữ pháp.</small>
+              <span class="pill bad">Không nên</span>
+            </div>
+            <div class="len-card best">
+              <b>260–290 từ</b>
+              <small>Vừa đủ phát triển ý, còn 5 phút cuối rà lại lỗi.</small>
+              <span class="pill good">Chuẩn 6.5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-label">So sánh 3 cách viết cùng một ý để thấy chuẩn 6.5 đơn giản tới mức nào</div>
+      <div class="compare-list">
+        <div class="compare-row">
+          <div class="compare-meta">
+            <span class="lbl">Toàn câu đơn cụt</span>
+            <span class="pill neutral">Dừng ở 5.5</span>
+          </div>
+          <div>
+            <p class="en-line">Working from home is good. People save time. They do not go to the office. They can stay with their family.</p>
+            <p class="vi-why">Đúng ý nhưng các câu rời rạc, thiếu từ nối nguyên nhân và kết quả.</p>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-meta">
+            <span class="lbl">Cố nhồi từ khó C2</span>
+            <span class="pill bad">Dễ tụt 5.5–6.0</span>
+          </div>
+          <div>
+            <p class="en-line">The proliferation of remote working paradigms unequivocally precipitates substantial temporal conservation for metropolitan employees.</p>
+            <p class="vi-why">Nghe gượng, cực dễ dùng sai sắc thái từ trong phòng thi và mất điểm tự nhiên.</p>
+          </div>
+        </div>
+
+        <div class="compare-row good-row">
+          <div class="compare-meta">
+            <span class="lbl">Đúng chuẩn 6.5</span>
+            <span class="pill good">Đạt 6.5</span>
+          </div>
+          <div>
+            <p class="en-line">Working from home allows employees to save a great deal of time <b>because</b> they no longer have to commute to the office every day<b>, which</b> gives them more energy for their families.</p>
+            <p class="vi-why">Toàn từ quen mặt (allows, save time, commute, energy). Chỉ nối thêm <strong>because</strong> và mệnh đề <strong>, which</strong> là đủ mềm và đạt chuẩn 6.5.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="block" aria-labelledby="s2">
+      <div class="block-head">
+        <div class="num" aria-hidden="true">2</div>
+        <div>
+          <h2 id="s2">Đổi cách dùng AI: quy trình 4 bước (15 phút cho 1 đoạn)</h2>
+          <p>
+            Đưa đề cho AI viết trước làm não chỉ đọc thụ động nên vào phòng thi sẽ trắng giấy. Hãy đảo ngược quy trình: mỗi lần chỉ tập viết đúng <strong>1 đoạn thân bài 4–5 câu</strong> (chưa cần viết cả bài 250 từ).
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-badge">Bước 1<br>5 phút</div>
+          <div>
+            <h3>Tự viết nháp khi tắt AI</h3>
+            <p>Chấp nhận viết xấu và câu đơn giản. Chỗ nào bí từ tiếng Anh thì gõ thẳng tiếng Việt trong ngoặc để không bị đứt mạch nghĩ.</p>
+            <div class="draft-box">
+              Working from home is good because people save time. They don't need to go to office so they don't meet <em>(tắc đường)</em>. For example, many workers spend 2 hours every day to <em>(đi lại)</em>. So they have more time for family.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">Bước 2<br>2 phút</div>
+          <div>
+            <h3>Dán vào AI kèm lệnh "khóa band 6.0"</h3>
+            <p>Không để AI viết bài mẫu 8.0 quá tầm tay. Bắt AI giữ nguyên ý của bạn và chỉ nâng lên đúng tầm 5.5–6.0.</p>
+
+            <div class="prompt-box">
+              <div class="prompt-top">
+                <span class="title">Câu lệnh mẫu (copy dùng hằng ngày)</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="prompt-lock" aria-label="Sao chép câu lệnh khóa band 6.0">
+                    <svg class="icon-copy" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <svg class="icon-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Sao chép</span>
+                  </button>
+                  <span class="copy-tip" role="status"></span>
+                </span>
+              </div>
+              <pre class="prompt-text" id="prompt-lock">Tôi đang ở mức IELTS 4.5 và chỉ cần viết chắc ở mức 5.5 đến 6.0. Dựa trên đoạn nháp dưới đây, hãy giúp tôi 3 việc:
+1. Đổi các từ tiếng Việt trong ngoặc sang từ tiếng Anh phổ thông, dễ nhớ.
+2. Sửa lỗi ngữ pháp và viết lại đoạn này tự nhiên hơn ở đúng mức band 6.0. Giữ nguyên ý của tôi, không thêm ý mới, cấm dùng từ vựng quá khó hay câu quá cầu kì.
+3. Chỉ ra tối đa 3 lỗi quan trọng nhất để lần sau tôi tránh lặp lại.</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">Bước 3<br>2 phút</div>
+          <div>
+            <h3>Ghi sổ tối đa 2 đến 3 cụm từ từ bản sửa</h3>
+            <p>Không chép danh sách 20 từ mới vì não sẽ quên hết. Ví dụ từ đoạn trên chỉ nhặt đúng 3 cụm dùng đi dùng lại được nhiều lần:</p>
+            <div class="chips-inline">
+              <span class="vocab-chip"><code>traffic jams</code> (tắc đường)</span>
+              <span class="vocab-chip"><code>commute</code> (đi lại hằng ngày)</span>
+              <span class="vocab-chip"><code>spend time doing sth</code> (dành thời gian làm gì)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card highlight">
+          <div class="step-badge">Bước 4<br>3 phút</div>
+          <div>
+            <h3>Tắt màn hình AI và tự viết lại bằng tay</h3>
+            <p>Đây là bước quyết định giúp đi thi không cần AI. Không nhìn bản sửa, tự viết lại đúng đoạn đó một lần nữa. Tự nhớ và viết lại được khoảng 80% là kiến thức đã chuyển thành phản xạ thật của bạn.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-strip">
+        <strong>Mẹo khi nhìn đề bị bí ý hoàn toàn:</strong> Chỉ hỏi AI bằng tiếng Việt <em>"Cho tôi 2 lý do đơn giản bằng tiếng Việt cho đề này, giống cách người bình thường nói chuyện."</em> Đọc ý tiếng Việt xong rồi tự xoay sang tiếng Anh ở Bước 1, tuyệt đối không để AI viết câu tiếng Anh hộ.
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="block" aria-labelledby="s3">
+      <div class="block-head">
+        <div class="num" aria-hidden="true">3</div>
+        <div>
+          <h2 id="s3">Đổi từ học thuộc bài sang học khung (xếp Lego)</h2>
+          <p>
+            Đừng cố học thuộc từng bài mẫu lẻ vì đề thi thật chắc chắn sẽ đổi chủ đề. Writing Task 2 dùng chung một khung lắp ghép 4 câu; đổi đề thì chỉ đổi ruột ý tưởng.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-label">Khung 4 câu cho gần như mọi đoạn thân bài</div>
+      <div class="lego-list">
+        <div class="lego-item">
+          <div class="lego-left">
+            <strong>Câu 1 · Ý chính</strong>
+            <span>Chỉ nêu đúng 1 lý do</span>
+          </div>
+          <div class="lego-right">
+            <span class="starter">One main benefit / reason of [chủ đề] is that ...</span>
+          </div>
+        </div>
+
+        <div class="lego-item">
+          <div class="lego-left">
+            <strong>Câu 2 · Giải thích</strong>
+            <span>Trả lời "vì sao lại thế?"</span>
+          </div>
+          <div class="lego-right">
+            <span class="starter">This is because ...</span>
+            <span class="starter">When people ..., they do not need to ...</span>
+          </div>
+        </div>
+
+        <div class="lego-item">
+          <div class="lego-left">
+            <strong>Câu 3 · Ví dụ</strong>
+            <span>Đời thường, không cần số liệu</span>
+          </div>
+          <div class="lego-right">
+            <span class="starter">For example, many students / workers ...</span>
+          </div>
+        </div>
+
+        <div class="lego-item">
+          <div class="lego-left">
+            <strong>Câu 4 · Kết quả</strong>
+            <span>Chốt tác động cuối cùng</span>
+          </div>
+          <div class="lego-right">
+            <span class="starter">As a result, ...</span>
+            <span class="starter">Therefore, ...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-label">6 chiếc chìa khóa tự nghĩ ý cho mọi đề lạ</div>
+      <div class="keys-grid">
+        <div class="key-card">
+          <strong>1. Thời gian</strong>
+          <span>Có tiết kiệm hay tốn thêm thời gian đi lại, chờ đợi?</span>
+        </div>
+        <div class="key-card">
+          <strong>2. Tiền bạc</strong>
+          <span>Có giảm chi phí sống hay gây áp lực tài chính?</span>
+        </div>
+        <div class="key-card">
+          <strong>3. Sức khỏe &amp; áp lực</strong>
+          <span>Có gây mệt mỏi, ít vận động hay giúp thư giãn?</span>
+        </div>
+        <div class="key-card">
+          <strong>4. Gia đình &amp; bạn bè</strong>
+          <span>Có gần gũi hơn hay giảm giao tiếp trực tiếp?</span>
+        </div>
+        <div class="key-card">
+          <strong>5. Kỹ năng &amp; công việc</strong>
+          <span>Có học nhanh, làm hiệu quả hay dễ xao nhãng?</span>
+        </div>
+        <div class="key-card">
+          <strong>6. Môi trường</strong>
+          <span>Có giảm xe cộ, khói bụi, rác thải cho cộng đồng?</span>
+        </div>
+      </div>
+
+      <div class="tip-strip">
+        <strong>Cách dùng:</strong> Gặp bất kỳ đề nào, chỉ cần tự hỏi bằng tiếng Việt <em>"Chuyện này ảnh hưởng gì đến tiền, thời gian hay sức khỏe?"</em> rồi chọn 2 ý dễ viết tiếng Anh nhất.
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="block" aria-labelledby="s4">
+      <div class="block-head">
+        <div class="num" aria-hidden="true">4</div>
+        <div>
+          <h2 id="s4">Minh họa thật: 1 khung + 1 ý "tiết kiệm thời gian" giải 3 đề khác nhau</h2>
+          <p>
+            Cả 3 đoạn bên dưới đều dùng từ vựng bình thường nhưng bố cục sạch lỗi nên vẫn đạt chắc tay band 6.0. Chỉ thay vài danh từ theo đề (phần bôi đậm), toàn bộ bộ khung câu và mạch logic giữ nguyên.
+          </p>
+        </div>
+      </div>
+
+      <div class="three-grid">
+        <article class="topic-card">
+          <div class="topic-head">Đề 1: Làm việc tại nhà <span>01</span></div>
+          <p class="topic-text">
+            One main benefit of <span class="swap">working from home</span> is that <span class="swap">people</span> can save a lot of time. This is because they do not need to <span class="swap">travel to the office every day or sit in traffic jams</span>. For example, many <span class="swap">office workers</span> spend up to two hours daily just commuting. As a result, they have more time to <span class="swap">rest or stay with their families</span>.
+          </p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-head">Đề 2: Học online <span>02</span></div>
+          <p class="topic-text">
+            One main benefit of <span class="swap">studying online</span> is that <span class="swap">students</span> can save a lot of time. This is because they do not need to <span class="swap">travel to school every day or wait for buses</span>. For example, <span class="swap">university students who live far from campus</span> often spend hours on the road. As a result, they can use that extra time to <span class="swap">review lessons or get more sleep</span>.
+          </p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-head">Đề 3: Mua sắm trực tuyến <span>03</span></div>
+          <p class="topic-text">
+            One main benefit of <span class="swap">online shopping</span> is that <span class="swap">customers</span> can save a lot of time. This is because they do not need to <span class="swap">go to physical stores or wait in long queues</span>. For example, <span class="swap">busy parents</span> can order groceries on their phones in ten minutes. As a result, they have more time for <span class="swap">work and family</span>.
+          </p>
+        </article>
+      </div>
+
+      <div class="footnote-bar">
+        <strong>Mở rộng sang phần còn lại:</strong> Với <strong>Writing Task 1</strong> (160–190 từ), bạn cũng chỉ cần gom khoảng 15 mẫu câu mô tả tăng, giảm, ổn định và so sánh hơn kém để dùng xoay vòng cho mọi biểu đồ. Với <strong>Speaking</strong>, bám khung 3 câu gọn (Trả lời thẳng → Lý do ngắn → 1 ví dụ của bản thân) để không bị bí giữa chừng.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const timers = new WeakMap();
+      let lastMsg = '';
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0;pointer-events:none';
+        document.body.appendChild(field);
+        field.select();
+        field.setSelectionRange(0, text.length);
+        try { return document.execCommand('copy'); } catch { return false; }
+        finally {
+          field.remove();
+          if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+        }
+      }
+
+      function report(btn, ok) {
+        const tip = btn.nextElementSibling;
+        clearTimeout(timers.get(btn));
+        btn.removeAttribute('data-copied');
+        btn.removeAttribute('data-failed');
+        let msg = ok ? 'Đã chép' : 'Lỗi chép';
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        if (tip) tip.textContent = '';
+        void btn.offsetWidth;
+        btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { if (tip) tip.textContent = msg; });
+        timers.set(btn, setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          btn.removeAttribute('data-failed');
+          if (tip) tip.textContent = '';
+        }, 1800));
+      }
+
+      async function runCopy(btn, target) {
+        const text = target ? target.innerText.trim() : '';
+        if (!text) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            report(btn, true);
+            return;
+          }
+          throw new Error('fallback');
+        } catch {
+          report(btn, legacyCopy(text));
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (e) => {
+          if (e.command === '--copy') runCopy(e.source, e.target);
+        }, true);
+      } else {
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented) return;
+          const btn = e.target.closest('button[command="--copy"]');
+          if (!btn) return;
+          runCopy(btn, document.getElementById(btn.getAttribute('commandfor')));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

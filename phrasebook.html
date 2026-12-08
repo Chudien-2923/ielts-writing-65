@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sổ tra cứu khung câu &amp; cụm từ IELTS Writing 6.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --subtle: #efede7;
+      --line: #e4e1d9;
+      --line-strong: #d2cec4;
+
+      --ink: #111111;
+      --ink-2: #4b4a46;
+      --ink-3: #7d7b75;
+
+      --green-bg: #dff2e4;
+      --green-fg: #1b6f39;
+
+      --red-bg: #fae2e2;
+      --red-fg: #ad3232;
+
+      --sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.56;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #111111; color: #ffffff; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Top strip */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .meta-tags {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-align: right;
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .nav-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.05rem, 4.8vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 400;
+      color: var(--ink-2);
+      letter-spacing: -0.015em;
+    }
+
+    /* Sticky toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 245, 241, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 16px 0 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.91rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 9px 36px 9px 38px;
+      min-block-size: 40px;
+      transition: border-color 0.14s ease;
+    }
+
+    .search-input::placeholder { color: var(--ink-3); }
+    .search-input:focus { outline: none; border-color: var(--ink); }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--subtle);
+      color: var(--ink-2);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      padding: 0;
+    }
+    .clear-btn.visible { display: grid; }
+
+    .count-pill {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      white-space: nowrap;
+      padding: 0 4px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      min-block-size: 31px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    .tab-btn .cnt {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      opacity: 0.65;
+    }
+
+    .tab-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Group sections */
+    .group { margin-bottom: 36px; }
+    .group[hidden] { display: none; }
+
+    .group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .group-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .group-sub {
+      margin-left: auto;
+      font-size: 0.79rem;
+      color: var(--ink-3);
+    }
+
+    /* Sub-filters for topic collocations */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--subtle);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .sub-tab:hover { border-color: var(--line-strong); color: var(--ink); }
+    .sub-tab[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Sentence Frame rows */
+    .rows { display: grid; gap: 9px; }
+
+    .entry {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 14px;
+      align-items: start;
+      transition: border-color 0.14s ease;
+    }
+
+    .entry:hover { border-color: var(--line-strong); }
+    .entry[hidden] { display: none; }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .entry-use {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--ink-2);
+    }
+
+    .tag.good { background: var(--green-bg); color: var(--green-fg); }
+    .tag.warn { background: var(--red-bg); color: var(--red-fg); }
+
+    .pattern {
+      margin: 0 0 5px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .slot {
+      font-family: var(--mono);
+      font-size: 0.81rem;
+      font-weight: 500;
+      background: var(--subtle);
+      color: var(--ink-2);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .example {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--ink-2);
+      line-height: 1.48;
+    }
+
+    .example b { color: var(--ink); font-weight: 600; }
+
+    .note-warn {
+      margin: 5px 0 0;
+      font-size: 0.78rem;
+      color: var(--red-fg);
+      font-weight: 500;
+    }
+
+    /* Paraphrase 2-column compact cards */
+    .para-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .para-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .para-card[hidden] { display: none; }
+
+    .para-basic {
+      font-size: 0.77rem;
+      color: var(--ink-3);
+      margin-bottom: 3px;
+    }
+
+    .para-basic del {
+      color: var(--red-fg);
+      text-decoration-thickness: 1.5px;
+    }
+
+    .para-swap {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .para-vi {
+      font-size: 0.79rem;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    /* Collocations 2-column cards */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .phrase-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .phrase-card[hidden] { display: none; }
+
+    .phrase-en {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .phrase-vi {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+
+    .phrase-cat {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    /* Copy button */
+    .copy-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--sans);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      min-block-size: 27px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .copy-btn:hover { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+    .copy-btn[data-copied] { background: var(--green-fg); border-color: var(--green-fg); color: #ffffff; }
+    .copy-btn[data-failed] { background: var(--red-fg); border-color: var(--red-fg); color: #ffffff; }
+
+    .copy-tip {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--green-fg);
+      min-height: 1em;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    .copy-btn[data-copied] + .copy-tip,
+    .copy-btn[data-failed] + .copy-tip { opacity: 1; }
+    .copy-btn[data-failed] + .copy-tip { color: var(--red-fg); }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink-2);
+      font-size: 0.92rem;
+    }
+    .empty-state[hidden] { display: none; }
+    .empty-state button {
+      margin-top: 12px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 24px 16px 56px; }
+      .meta-bar { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 18px; }
+      .meta-tags { text-align: left; }
+      .group-sub { display: none; }
+      .phrase-grid, .para-grid { grid-template-columns: 1fr; }
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar { display: none; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .sub-tabs, .copy-wrap { display: none !important; }
+      .sheet { max-width: 100%; padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="meta-bar">
+      <div class="nav-links">
+        <a class="nav-pill" href="./">← Trang chủ</a>
+        <a class="nav-pill" href="./guide.html">Phương pháp</a>
+        <a class="nav-pill active" href="./phrasebook.html">Sổ khung câu</a>
+      </div>
+      <div class="meta-tags">SỔ TRA CỨU TOÀN DIỆN &nbsp;/&nbsp; BAND 6.5–7.0 &nbsp;/&nbsp; TASK 1 &amp; TASK 2</div>
+    </div>
+
+    <header class="hero">
+      <h1>Sổ khung câu Writing 6.5</h1>
+      <p class="hero-sub">Đủ 5 dạng đề Task 2, 6 dạng Task 1 (kể cả Map &amp; Process), đổi từ lặp và cụm từ 8 chủ đề kinh điển</p>
+    </header>
+
+    <div class="toolbar" role="region" aria-label="Tìm kiếm và lọc khung câu">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Gõ tiếng Việt hoặc tiếng Anh: mở bài, bản đồ, quy trình, mặc dù, giáo dục, môi trường..." autocomplete="off">
+          <button type="button" id="clear-search" class="clear-btn" aria-label="Xóa từ khóa tìm kiếm">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <span class="count-pill" id="result-count">0 mẫu</span>
+      </div>
+
+      <div class="tabs" id="main-tabs" role="group" aria-label="Lọc theo mục"></div>
+    </div>
+
+    <div id="content-root"></div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <div>Không tìm thấy mẫu câu nào khớp từ khóa đó.</div>
+      <button type="button" id="reset-filter">Hiện lại tất cả</button>
+    </div>
+
+    <footer>
+      Tổng hợp theo chuẩn chấm điểm IELTS Writing Band 6.5–7.0 (IELTS Simon, IELTS Liz &amp; tiêu chí chính thức IDP / British Council): ưu tiên câu rõ ý, cụm từ tự nhiên, nói giảm khách quan (hedging) và phủ đủ mọi dạng bài phòng thi.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const GROUPS = [
+        {
+          id: 'intro',
+          num: 1,
+          tab: '1. Mở bài (5 dạng)',
+          title: 'Mở bài Task 2 (đủ cả 5 dạng đề)',
+          sub: 'Chỉ cần 2 câu: Đổi lại đề + Trả lời thẳng',
+          kind: 'frame',
+          items: [
+            {
+              use: 'Câu 1 · Dẫn đề trung lập (mọi chủ đề đang phổ biến)',
+              tag: 'Paraphrase',
+              pattern: 'Nowadays, [chủ đề] has become increasingly common in modern society.',
+              example: 'Nowadays, working from home has become increasingly common in modern society.',
+              kw: 'mo bai gioi thieu chu de pho bien nowadays'
+            },
+            {
+              use: 'Câu 1 · Dẫn đề có 2 luồng ý kiến trái ngược',
+              tag: 'Paraphrase',
+              pattern: 'It is often argued that [ý kiến A], while others believe that [ý kiến B].',
+              example: 'It is often argued that university education should be free, while others believe that students should pay tuition fees.',
+              kw: 'mo bai hai luong y kien trai nguoc discuss'
+            },
+            {
+              use: 'Câu 2 · Dạng Đồng ý / Không đồng ý (hoàn toàn)',
+              tag: 'Opinion',
+              pattern: 'In my opinion, I completely agree / disagree with this view because [lý do 1] and [lý do 2].',
+              example: 'In my opinion, I completely agree with this view because it saves time and reduces daily stress.',
+              kw: 'mo bai dong y khong dong y opinion agree disagree'
+            },
+            {
+              use: 'Câu 2 · Dạng Đồng ý một phần (dễ viết cân bằng 6.5)',
+              tag: 'Opinion',
+              tone: 'good',
+              pattern: 'While I agree that [mặt đúng của đề], I believe that [quan điểm chính của bạn].',
+              example: 'While I agree that technology makes life easier, I believe that children should still limit their screen time.',
+              kw: 'mo bai dong y mot phan partly agree balance'
+            },
+            {
+              use: 'Câu 2 · Dạng Thảo luận 2 quan điểm (Discuss both views)',
+              tag: 'Discussion',
+              pattern: 'This essay will discuss both views before explaining why I support [quan điểm bạn chọn].',
+              example: 'This essay will discuss both views before explaining why I support investing in public transport.',
+              kw: 'mo bai thao luan hai mat discuss both views'
+            },
+            {
+              use: 'Câu 2 · Dạng Lợi & Hại (Advantages / Disadvantages)',
+              tag: 'Adv / Disadv',
+              pattern: 'Although [chủ đề] brings certain drawbacks, I believe its benefits are far more significant.',
+              example: 'Although online shopping brings certain drawbacks, I believe its benefits are far more significant.',
+              kw: 'mo bai loi hai uu nhuoc diem advantages disadvantages'
+            },
+            {
+              use: 'Câu 2 · Dạng Nguyên nhân & Giải pháp (Problem / Solution)',
+              tag: 'Problem-Solution',
+              pattern: 'This essay will examine the main causes of this issue and suggest several practical solutions.',
+              example: 'This essay will examine the main causes of urban traffic congestion and suggest several practical solutions.',
+              kw: 'mo bai nguyen nhan giai phap problem solution causes'
+            },
+            {
+              use: 'Câu 2 · Dạng 2 câu hỏi trực tiếp (Two-Part Question)',
+              tag: 'Two-Part',
+              pattern: 'There are several reasons for this trend, and I believe it is a largely positive / negative development.',
+              example: 'There are several reasons why people move to big cities, and I believe it is a largely positive development.',
+              kw: 'mo bai hai cau hoi two part question positive negative'
+            }
+          ]
+        },
+        {
+          id: 'body',
+          num: 2,
+          tab: '2. Thân bài & Lập luận',
+          title: 'Thân bài Task 2: PEEL, Nhượng bộ, Giải pháp & Nói khách quan',
+          sub: 'Khung lắp ghép từng đoạn thân bài',
+          kind: 'frame',
+          items: [
+            {
+              use: 'Ý chính (Đoạn 1) · Nêu 1 lý do / lợi ích cốt lõi',
+              tag: 'Point',
+              pattern: 'One main benefit / reason of [chủ đề] is that [ý chính].',
+              example: 'One main benefit of studying online is that students can save a great deal of time.',
+              kw: 'than bai y chinh loi ich ly do point'
+            },
+            {
+              use: 'Ý chính (Đoạn 1) · Mở đầu thảo luận 2 mặt',
+              tag: 'Point',
+              pattern: 'On the one hand, there are several reasons why some people support [quan điểm A].',
+              example: 'On the one hand, there are several reasons why some people support working in an office.',
+              kw: 'than bai mo dau on the one hand thao luan'
+            },
+            {
+              use: 'Ý chính (Đoạn 2) · Chuyển sang mặt trái / quan điểm 2',
+              tag: 'Point',
+              pattern: 'On the other hand, a major drawback of [chủ đề] is that [bất lợi].',
+              example: 'On the other hand, a major drawback of remote work is that employees may feel isolated.',
+              kw: 'than bai mat trai bat loi nhuoc diem on the other hand'
+            },
+            {
+              use: 'Ý chính (Đoạn 2) · Bổ sung ý thứ hai cùng chiều',
+              tag: 'Point',
+              pattern: 'Another important factor is that [ý thứ hai].',
+              example: 'Another important factor is that public transport helps reduce air pollution in cities.',
+              kw: 'than bai bo sung y thu hai another factor'
+            },
+            {
+              use: 'Giải thích · Trả lời "vì sao lại thế?"',
+              tag: 'Explain',
+              pattern: 'This is mainly because [giải thích nguyên nhân].',
+              example: 'This is mainly because they do not need to commute during rush hour every day.',
+              kw: 'giai thich vi sao tai sao explain because'
+            },
+            {
+              use: 'Giải thích · Nêu quy luật xảy ra trong thực tế',
+              tag: 'Explain',
+              pattern: 'When [nhóm người] [làm A], they tend to [xảy ra B].',
+              example: 'When children spend hours on screens, they tend to exercise less and sleep poorly.',
+              kw: 'giai thich khi nguoi ta tinh huong when tend to'
+            },
+            {
+              use: 'Ví dụ · Đưa ví dụ thực tế (tránh kể chuyện cá nhân "I/my mom")',
+              tag: 'Example',
+              tone: 'good',
+              pattern: 'For example, many [workers / students / parents] often [hành động phổ biến].',
+              example: 'For example, many urban office workers spend up to two hours daily just commuting.',
+              note: 'Mẹo IELTS Liz: Dùng xu hướng chung (many workers, young people...) nghe học thuật hơn kể "my friend".',
+              kw: 'vi du doi thuong for example for instance'
+            },
+            {
+              use: 'Ví dụ · Nhấn mạnh ví dụ tiêu biểu',
+              tag: 'Example',
+              pattern: 'A clear example of this is [tình huống / quốc gia / nhóm người].',
+              example: 'A clear example of this is Japan, where efficient trains encourage people to avoid private cars.',
+              kw: 'vi du tieu bieu a clear example'
+            },
+            {
+              use: 'Kết quả · Chốt tác động cuối đoạn',
+              tag: 'Result',
+              pattern: 'As a result, [chủ ngữ] can / may [kết quả].',
+              example: 'As a result, employees have more energy to spend quality time with their families.',
+              kw: 'ket qua he qua as a result therefore consequently'
+            },
+            {
+              use: 'Kết quả · Gắn động từ trực tiếp (gọn & tự nhiên)',
+              tag: 'Result',
+              pattern: 'This can lead to / result in [danh từ hoặc V-ing].',
+              example: 'This can lead to serious health problems such as obesity and stress.',
+              kw: 'ket qua dan den lead to result in'
+            },
+            {
+              use: 'Nhượng bộ & Phản biện (kéo Task Response lên 7.0)',
+              tag: 'Concession',
+              tone: 'good',
+              pattern: 'Admittedly, [thừa nhận 1 điểm đúng của phe kia]. However, [bẻ lại bằng ý chính của bạn].',
+              example: 'Admittedly, building metro lines is expensive. However, the long-term benefits for traffic and air quality are huge.',
+              kw: 'nhuong bo phan bien admittedly however'
+            },
+            {
+              use: 'Giải pháp · Chính phủ / Trường học / Cá nhân nên làm gì',
+              tag: 'Solution',
+              pattern: 'To tackle this problem, governments / schools should [hành động cụ thể].',
+              example: 'To tackle this problem, governments should impose stricter fines on factories that pollute rivers.',
+              kw: 'giai phap chinh phu truong hoc nen lam gi solution tackle'
+            },
+            {
+              use: 'Nói giảm khách quan (Hedging — tránh khẳng định tuyệt đối 100%)',
+              tag: 'Hedging 6.5+',
+              tone: 'good',
+              pattern: '[Chủ ngữ] tend to / are likely to / may [động từ] ...',
+              example: 'Young people tend to rely heavily on social media for news. (Tự nhiên hơn: "All young people always use...")',
+              note: 'Giám khảo chấm điểm cao hơn khi câu có độ chừng mực (tend to, is likely to, can, may) thay vì "always / everyone".',
+              kw: 'noi giam khach quan hedging tend to likely may'
+            }
+          ]
+        },
+        {
+          id: 'link',
+          num: 3,
+          tab: '3. Nối câu 6.5',
+          title: '9 cấu trúc nối câu kéo Ngữ pháp từ 5.5 lên 6.5–7.0',
+          sub: 'Chỉ cần dùng đúng 3–4 mẫu này trong mỗi bài là đủ điểm ngữ pháp',
+          kind: 'frame',
+          items: [
+            {
+              use: 'Mệnh đề ", which" nối hệ quả vào cuối câu',
+              tag: 'Ăn điểm 6.5',
+              tone: 'good',
+              pattern: '[Câu hoàn chỉnh], which helps / allows [ai đó] to [làm gì].',
+              example: 'Working from home cuts commuting time, which allows parents to spend more time with their children.',
+              kw: 'noi cau which menh de quan he he qua'
+            },
+            {
+              use: 'Mặc dù ... (tương phản 2 vế trong 1 câu)',
+              tag: 'Tránh lỗi sai',
+              tone: 'warn',
+              pattern: 'Although / Even though [Câu A], [Câu B].',
+              example: 'Although fast food is cheap and quick, eating it regularly can harm physical health.',
+              note: 'Lỗi người Việt hay mắc: Đã có "Although" thì tuyệt đối KHÔNG dùng "but" ở giữa câu.',
+              kw: 'noi cau mac du tuong phan although even though but'
+            },
+            {
+              use: 'Mặc dù + Cụm danh từ / V-ing (biến hóa khỏi lặp Although)',
+              tag: 'Tương phản',
+              pattern: 'Despite / In spite of [danh từ hoặc V-ing], [Câu chính].',
+              example: 'Despite having high salaries, many urban workers still feel stressed.',
+              kw: 'noi cau mac du despite in spite of'
+            },
+            {
+              use: 'Nguyên nhân trực tiếp trong 1 câu',
+              tag: 'Lý do',
+              pattern: '[Kết quả] because / since [nguyên nhân]. (Hoặc: due to + [danh từ])',
+              example: 'Many graduates move to major cities due to the wide range of job opportunities.',
+              kw: 'noi cau nguyen nhan boi vi because since due to'
+            },
+            {
+              use: 'So sánh 2 nhóm / 2 mặt đối lập',
+              tag: 'So sánh',
+              pattern: 'While [nhóm A làm X], [nhóm B làm Y].',
+              example: 'While older generations prefer printed books, younger readers often choose e-books.',
+              kw: 'noi cau trong khi so sanh while whereas'
+            },
+            {
+              use: 'Câu điều kiện "Nếu ... thì ..." (đánh giá tác động)',
+              tag: 'Điều kiện',
+              pattern: 'If [chủ ngữ + V hiện tại], [chủ ngữ + will / can + V].',
+              example: 'If governments lower bus fares, more commuters will switch to public transport.',
+              kw: 'noi cau neu dieu kien if gia dinh'
+            },
+            {
+              use: 'Động từ làm chủ ngữ (V-ing) — câu gọn & học thuật hơn',
+              tag: 'Band 6.5+',
+              tone: 'good',
+              pattern: '[V-ing + tân ngữ] plays an important role in / helps [kết quả].',
+              example: 'Doing regular exercise plays an important role in preventing chronic diseases.',
+              kw: 'noi cau chu ngu v-ing plays an important role'
+            },
+            {
+              use: 'Không những ... mà còn ... (gộp 2 lợi ích vào 1 câu)',
+              tag: 'Gộp ý',
+              pattern: '[Chủ ngữ] not only [động từ 1] but also [động từ 2].',
+              example: 'Cycling to work not only saves money on fuel but also improves physical fitness.',
+              kw: 'noi cau khong nhung ma con not only but also'
+            },
+            {
+              use: 'Rút gọn kết quả bằng ", V-ing" (rất hợp cả Task 1 & Task 2)',
+              tag: 'Band 7.0',
+              tone: 'good',
+              pattern: '[Câu chính], leading to / resulting in / making [kết quả].',
+              example: 'Heavy traffic slows down buses, making public transport less attractive to commuters.',
+              kw: 'noi cau rut gon v-ing participial leading to making'
+            }
+          ]
+        },
+        {
+          id: 'outro',
+          num: 4,
+          tab: '4. Kết bài (4 dạng)',
+          title: 'Kết bài Task 2 (chỉ cần 1–2 câu, cấm thêm ý mới)',
+          sub: 'Khẳng định lại quan điểm bằng từ khác với mở bài',
+          kind: 'frame',
+          items: [
+            {
+              use: 'Kết cho bài Đồng ý / Không đồng ý',
+              tag: 'Opinion',
+              pattern: 'In conclusion, I strongly believe that [nhắc lại quan điểm] because [tóm tắt 2 lý do].',
+              example: 'In conclusion, I strongly believe that remote work is beneficial because it saves time and lowers living costs.',
+              kw: 'ket bai dong y quan diem in conclusion opinion'
+            },
+            {
+              use: 'Kết cho bài Lợi & Hại / Thảo luận 2 mặt',
+              tag: '2-sided',
+              pattern: 'In conclusion, although [chủ đề] has some drawbacks, I think its advantages outweigh the disadvantages.',
+              example: 'In conclusion, although social media has some drawbacks, I think its advantages outweigh the disadvantages.',
+              kw: 'ket bai loi hai thao luan outweigh'
+            },
+            {
+              use: 'Kết cho bài Nguyên nhân & Giải pháp',
+              tag: 'Problem-Solution',
+              pattern: 'In conclusion, [vấn đề] is mainly driven by [nguyên nhân], and it can be tackled through [giải pháp].',
+              example: 'In conclusion, air pollution is mainly driven by private vehicles, and it can be tackled through better public transit and stricter laws.',
+              kw: 'ket bai nguyen nhan giai phap problem solution'
+            },
+            {
+              use: 'Kết cho bài 2 câu hỏi trực tiếp (Two-Part)',
+              tag: 'Two-Part',
+              pattern: 'In conclusion, [xu hướng] happens mainly due to [lý do], and overall I view it as a positive / negative trend.',
+              example: 'In conclusion, people travel abroad more often due to cheaper flights, and overall I view it as a positive trend.',
+              kw: 'ket bai hai cau hoi two part trend'
+            }
+          ]
+        },
+        {
+          id: 'para',
+          num: 5,
+          tab: '5. Đổi từ lặp',
+          title: '14 cặp đổi từ (Paraphrase) chống lặp từ đề bài',
+          sub: 'Thay từ quen bị lặp nhiều nhất trong mọi bài Writing',
+          kind: 'para',
+          items: [
+            { basic: 'people', swap: 'individuals / citizens / the general public', vi: 'con người, người dân', kw: 'doi tu paraphrase people nguoi' },
+            { basic: 'children / kids', swap: 'young people / youngsters / school-age children', vi: 'trẻ em, người trẻ', kw: 'doi tu paraphrase children tre em' },
+            { basic: 'old people', swap: 'the elderly / older generations / senior citizens', vi: 'người lớn tuổi', kw: 'doi tu paraphrase old people nguoi gia' },
+            { basic: 'government', swap: 'authorities / policymakers / the state', vi: 'chính phủ, cơ quan chức năng', kw: 'doi tu paraphrase government chinh phu' },
+            { basic: 'problem', swap: 'issue / challenge / pressing concern', vi: 'vấn đề, thách thức', kw: 'doi tu paraphrase problem van de' },
+            { basic: 'solve a problem', swap: 'tackle / address / deal with an issue', vi: 'giải quyết vấn đề', kw: 'doi tu paraphrase solve giai quyet' },
+            { basic: 'good / positive', swap: 'beneficial / advantageous / constructive', vi: 'tốt, có lợi', kw: 'doi tu paraphrase good tot loi ich' },
+            { basic: 'bad / negative', swap: 'harmful / detrimental / adverse', vi: 'xấu, có hại', kw: 'doi tu paraphrase bad xau hai' },
+            { basic: 'important', swap: 'essential / vital / crucial / key', vi: 'quan trọng', kw: 'doi tu paraphrase important quan trong' },
+            { basic: 'big / a lot of', swap: 'significant / considerable / a wide range of', vi: 'lớn, nhiều', kw: 'doi tu paraphrase big many nhieu' },
+            { basic: 'cause (v)', swap: 'lead to / result in / contribute to', vi: 'gây ra, dẫn đến', kw: 'doi tu paraphrase cause gay ra' },
+            { basic: 'effect / result', swap: 'impact / consequence / outcome', vi: 'tác động, hệ quả', kw: 'doi tu paraphrase effect result tac dong' },
+            { basic: 'spend money on', swap: 'invest in / allocate funding to', vi: 'chi tiền, đầu tư ngân sách vào', kw: 'doi tu paraphrase spend money tien' },
+            { basic: 'make laws / rules', swap: 'introduce / enforce stricter regulations', vi: 'ban hành, thực thi luật nghiêm hơn', kw: 'doi tu paraphrase law rule luat' }
+          ]
+        },
+        {
+          id: 'phrases',
+          num: 6,
+          tab: '6. Cụm từ 8 chủ đề',
+          title: '48 cụm từ (Collocations) chuẩn 6.5 cho 8 chủ đề kinh điển',
+          sub: 'Bấm chọn chủ đề đang viết để tra nhanh',
+          kind: 'phrase',
+          topics: ['Tất cả', 'Giáo dục', 'Công nghệ', 'Công việc', 'Sức khỏe', 'Môi trường', 'Giao thông', 'Gia đình', 'Chính phủ'],
+          items: [
+            // Giáo dục (6)
+            { en: 'pursue higher education', vi: 'theo học đại học / bậc cao hơn', topic: 'Giáo dục', kw: 'giao duc dai hoc hoc tap education' },
+            { en: 'improve academic performance', vi: 'cải thiện kết quả học tập', topic: 'Giáo dục', kw: 'giao duc diem so ket qua hoc tap' },
+            { en: 'equip students with practical skills', vi: 'trang bị kỹ năng thực tế cho học sinh', topic: 'Giáo dục', kw: 'giao duc ky nang thuc te' },
+            { en: 'develop critical thinking', vi: 'phát triển tư duy phản biện', topic: 'Giáo dục', kw: 'giao duc tu duy phan bien' },
+            { en: 'face heavy exam pressure', vi: 'chịu áp lực thi cử nặng nề', topic: 'Giáo dục', kw: 'giao duc ap luc thi cu' },
+            { en: 'access online learning resources', vi: 'tiếp cận tài liệu học trực tuyến', topic: 'Giáo dục', kw: 'giao duc hoc online tai lieu' },
+
+            // Công nghệ (6)
+            { en: 'become heavily reliant on technology', vi: 'trở nên phụ thuộc nặng vào công nghệ', topic: 'Công nghệ', kw: 'cong nghe phu thuoc technology' },
+            { en: 'excessive screen time', vi: 'thời gian nhìn màn hình quá nhiều', topic: 'Công nghệ', kw: 'cong nghe man hinh dien thoai' },
+            { en: 'spread fake news / misinformation', vi: 'lan truyền tin giả, thông tin sai lệch', topic: 'Công nghệ', kw: 'cong nghe mang xa hoi tin gia' },
+            { en: 'protect personal data / privacy', vi: 'bảo vệ dữ liệu cá nhân, quyền riêng tư', topic: 'Công nghệ', kw: 'cong nghe du lieu rieng tu privacy' },
+            { en: 'replace repetitive manual jobs', vi: 'thay thế công việc chân tay lặp lại', topic: 'Công nghệ', kw: 'cong nghe ai tu dong hoa viec lam' },
+            { en: 'stay connected across long distances', vi: 'giữ liên lạc dù ở xa nhau', topic: 'Công nghệ', kw: 'cong nghe lien lac ket noi' },
+
+            // Công việc & Tiền bạc (6)
+            { en: 'achieve a better work-life balance', vi: 'cân bằng tốt hơn giữa công việc và cuộc sống', topic: 'Công việc', kw: 'cong viec can bang cuoc song work life' },
+            { en: 'reduce daily living costs', vi: 'giảm chi phí sinh hoạt hằng ngày', topic: 'Công việc', kw: 'tien bac chi phi song giam' },
+            { en: 'put financial pressure on families', vi: 'tạo áp lực tài chính lên các gia đình', topic: 'Công việc', kw: 'tien bac ap luc tai chinh' },
+            { en: 'offer better career prospects', vi: 'mang lại cơ hội thăng tiến tốt hơn', topic: 'Công việc', kw: 'cong viec co hoi nghe nghiep thang tien' },
+            { en: 'work more efficiently / productively', vi: 'làm việc hiệu quả, năng suất hơn', topic: 'Công việc', kw: 'cong viec hieu qua nang suat' },
+            { en: 'boost the local economy', vi: 'thúc đẩy kinh tế địa phương', topic: 'Công việc', kw: 'kinh te tien bac du lich local economy' },
+
+            // Sức khỏe & Lối sống (6)
+            { en: 'lead a sedentary lifestyle', vi: 'sống lối sống ít vận động, ngồi nhiều', topic: 'Sức khỏe', kw: 'suc khoe it van dong ngoi nhieu sedentary' },
+            { en: 'increase the risk of obesity', vi: 'làm tăng nguy cơ béo phì', topic: 'Sức khỏe', kw: 'suc khoe beo phi do an nhanh' },
+            { en: 'improve physical and mental health', vi: 'cải thiện sức khỏe thể chất và tinh thần', topic: 'Sức khỏe', kw: 'suc khoe the chat tinh than' },
+            { en: 'reduce work-related stress', vi: 'giảm căng thẳng liên quan đến công việc', topic: 'Sức khỏe', kw: 'suc khoe ap luc cang thang stress' },
+            { en: 'maintain a balanced diet', vi: 'duy trì chế độ ăn uống cân bằng', topic: 'Sức khỏe', kw: 'suc khoe an uong dinh duong diet' },
+            { en: 'raise public health awareness', vi: 'nâng cao nhận thức sức khỏe cộng đồng', topic: 'Sức khỏe', kw: 'suc khoe nhan thuc cong dong' },
+
+            // Môi trường (6)
+            { en: 'reduce air pollution / carbon emissions', vi: 'giảm ô nhiễm không khí / khí thải carbon', topic: 'Môi trường', kw: 'moi truong o nhiem khi thai air pollution' },
+            { en: 'switch to renewable energy', vi: 'chuyển sang năng lượng tái tạo (gió, mặt trời)', topic: 'Môi trường', kw: 'moi truong nang luong tai tao' },
+            { en: 'cut down on plastic waste', vi: 'cắt giảm rác thải nhựa', topic: 'Môi trường', kw: 'moi truong rac thai nhua plastic' },
+            { en: 'pose a serious threat to wildlife', vi: 'gây mối đe dọa nghiêm trọng cho động vật hoang dã', topic: 'Môi trường', kw: 'moi truong dong vat hoang da thien nhien' },
+            { en: 'protect natural resources', vi: 'bảo vệ tài nguyên thiên nhiên', topic: 'Môi trường', kw: 'moi truong tai nguyen thien nhien' },
+            { en: 'combat climate change', vi: 'chống biến đổi khí hậu', topic: 'Môi trường', kw: 'moi truong bien doi khi hau climate' },
+
+            // Giao thông & Đô thị (6)
+            { en: 'ease traffic congestion', vi: 'giảm bớt ùn tắc giao thông', topic: 'Giao thông', kw: 'giao thong tac duong traffic congestion' },
+            { en: 'spend hours commuting daily', vi: 'tốn nhiều giờ đi làm hằng ngày', topic: 'Giao thông', kw: 'giao thong thoi gian di lai commute' },
+            { en: 'invest in public transport', vi: 'đầu tư vào giao thông công cộng', topic: 'Giao thông', kw: 'giao thong cong cong xe buyt tau dien' },
+            { en: 'reduce the number of private cars', vi: 'giảm số lượng xe ô tô cá nhân', topic: 'Giao thông', kw: 'giao thong xe ca nhan oto' },
+            { en: 'face overcrowded living conditions', vi: 'đối mặt với điều kiện sống chật chội, quá tải', topic: 'Giao thông', kw: 'do thi thanh pho dong duc nha o' },
+            { en: 'improve road safety', vi: 'cải thiện an toàn giao thông đường bộ', topic: 'Giao thông', kw: 'giao thong tai nan an toan' },
+
+            // Gia đình & Xã hội (6)
+            { en: 'spend quality time with family', vi: 'dành thời gian chất lượng bên gia đình', topic: 'Gia đình', kw: 'gia dinh thoi gian nguoi than family' },
+            { en: 'weaken face-to-face communication', vi: 'làm suy giảm giao tiếp trực tiếp ngoài đời', topic: 'Gia đình', kw: 'gia dinh xa hoi giao tiep truc tiep' },
+            { en: 'bridge the generation gap', vi: 'thu hẹp khoảng cách thế hệ', topic: 'Gia đình', kw: 'gia dinh the he cha me con cai' },
+            { en: 'support an aging population', vi: 'hỗ trợ dân số đang già hóa', topic: 'Gia đình', kw: 'xa hoi nguoi gia dan so gia hoa' },
+            { en: 'preserve traditional culture', vi: 'gìn giữ văn hóa truyền thống', topic: 'Gia đình', kw: 'xa hoi van hoa truyen thong' },
+            { en: 'narrow the gap between rich and poor', vi: 'thu hẹp khoảng cách giàu nghèo', topic: 'Gia đình', kw: 'xa hoi giau ngheo bat binh dang' },
+
+            // Chính phủ & Luật pháp (6)
+            { en: 'allocate government funding to', vi: 'phân bổ ngân sách nhà nước cho...', topic: 'Chính phủ', kw: 'chinh phu ngan sach tien thue' },
+            { en: 'enforce stricter laws and fines', vi: 'thực thi luật và mức phạt nghiêm hơn', topic: 'Chính phủ', kw: 'chinh phu luat phap phat tien' },
+            { en: 'deter potential offenders', vi: 'răn đe người có ý định phạm tội', topic: 'Chính phủ', kw: 'chinh phu toi pham hinh phat crime' },
+            { en: 'help prisoners reintegrate into society', vi: 'giúp tù nhân tái hòa nhập cộng đồng', topic: 'Chính phủ', kw: 'chinh phu tu nhan toi pham cai tao' },
+            { en: 'launch public awareness campaigns', vi: 'tổ chức chiến dịch nâng cao nhận thức', topic: 'Chính phủ', kw: 'chinh phu tuyen truyen giao duc cong dong' },
+            { en: 'take joint responsibility', vi: 'cùng chung trách nhiệm (nhà nước & cá nhân)', topic: 'Chính phủ', kw: 'chinh phu ca nhan trach nhiem' }
+          ]
+        },
+        {
+          id: 'task1-chart',
+          num: 7,
+          tab: '7. Task 1 Biểu đồ',
+          title: 'Task 1: Biểu đồ Đường, Cột, Tròn & Bảng số liệu',
+          sub: '160–190 từ · Tổng quan không ghi số chi tiết',
+          kind: 'frame',
+          items: [
+            {
+              use: 'Mở bài · Đổi lại câu đề biểu đồ',
+              tag: 'Intro',
+              pattern: 'The chart compares [đối tượng] in [nơi nào] between [năm 1] and [năm 2].',
+              example: 'The chart compares the percentage of internet users in four Asian countries between 2010 and 2020.',
+              kw: 'task 1 mo bai bieu do compares'
+            },
+            {
+              use: 'Tổng quan (có năm) · 2 xu hướng ngược chiều',
+              tag: 'Overview',
+              tone: 'good',
+              pattern: 'Overall, while [nhóm A] experienced an upward trend, the opposite was true for [nhóm B].',
+              example: 'Overall, while online sales experienced an upward trend, the opposite was true for in-store purchases.',
+              note: 'Bắt buộc có đoạn Overview mới lên được 6.0+. Tuyệt đối không chèn số liệu chi tiết vào đoạn này.',
+              kw: 'task 1 tong quan overview xu huong'
+            },
+            {
+              use: 'Tổng quan (không có năm) · Cao nhất & Thấp nhất',
+              tag: 'Overview',
+              pattern: 'Overall, [nhóm A] had the highest figure, whereas [nhóm B] recorded the lowest.',
+              example: 'Overall, housing had the highest figure in all three cities, whereas entertainment recorded the lowest.',
+              kw: 'task 1 tong quan cao nhat thap nhat'
+            },
+            {
+              use: 'Xu hướng Tăng (đều / mạnh / nhẹ)',
+              tag: 'Tăng',
+              pattern: '[Đối tượng] increased steadily / rose sharply / grew slightly from [số A] to [số B].',
+              example: 'Electric car sales rose sharply from 10% in 2018 to 42% in 2023.',
+              kw: 'task 1 tang deu tang manh tang nhe increase rise grow'
+            },
+            {
+              use: 'Xu hướng Giảm (dần / mạnh / nhẹ)',
+              tag: 'Giảm',
+              pattern: '[Đối tượng] decreased gradually / dropped significantly / declined slightly to [số B].',
+              example: 'Newspaper readership dropped significantly to just 12% by the end of the period.',
+              kw: 'task 1 giam dan giam manh decrease drop fall decline'
+            },
+            {
+              use: 'Cấu trúc Danh từ (đổi gió đỡ lặp Verb + Adverb)',
+              tag: 'Band 6.5+',
+              tone: 'good',
+              pattern: '[Đối tượng] saw / experienced a sharp rise / a gradual decline in [cái gì].',
+              example: 'The city experienced a gradual decline in bus passengers between 2015 and 2020.',
+              kw: 'task 1 danh tu saw experienced sharp rise gradual decline'
+            },
+            {
+              use: 'Ổn định, Dao động, Đạt đỉnh & Chạm đáy',
+              tag: 'Điểm đặc biệt',
+              pattern: '[Đối tượng] remained stable at [số] / fluctuated around [số] / reached a peak of [số] / hit a low of [số].',
+              example: 'Car usage remained stable at 45%, while train travel reached a peak of 38% in 2019.',
+              kw: 'task 1 on dinh dao dong dinh day stable fluctuate peak low'
+            },
+            {
+              use: 'So sánh gấp đôi / gấp ba & Chiếm tỷ trọng (%)',
+              tag: 'So sánh',
+              pattern: 'The figure for [A] was nearly twice as high as that of [B], at [số A] and [số B] respectively.',
+              example: 'Food accounted for the largest share, at 35% of total household spending.',
+              kw: 'task 1 so sanh gap doi phan tram bieu do tron twice accounted share'
+            },
+            {
+              use: 'Ghép 2 đường vào 1 câu bằng ", reaching / dropping"',
+              tag: 'Band 7.0',
+              tone: 'good',
+              pattern: '[Đối tượng] climbed steadily over the decade, reaching a peak of [số] in [năm].',
+              example: 'Urban population grew steadily over the decade, reaching a peak of 80% in 2020.',
+              kw: 'task 1 ghep cau v-ing reaching dropping'
+            }
+          ]
+        },
+        {
+          id: 'task1-map',
+          num: 8,
+          tab: '8. Map & Process',
+          title: 'Task 1: Bản đồ (Map) & Quy trình (Process)',
+          sub: '2 dạng dễ mất điểm nhất nếu không có sẵn khung câu bị động',
+          kind: 'frame',
+          items: [
+            {
+              use: 'Map · Mở bài & Tổng quan thay đổi',
+              tag: 'Map Intro',
+              pattern: 'The two maps show how [địa điểm] changed between [năm 1] and [năm 2]. Overall, the area became much more modern / developed.',
+              example: 'The two maps show how a small coastal town changed between 1990 and 2020. Overall, the area became much more commercialized.',
+              kw: 'task 1 map ban do mo bai tong quan'
+            },
+            {
+              use: 'Map · Phá bỏ & Thay thế bằng công trình mới',
+              tag: 'Map',
+              pattern: '[Công trình cũ] in the [north/south/east/west] was demolished and replaced by [công trình mới].',
+              example: 'The old factory in the north was demolished and replaced by a shopping center.',
+              kw: 'task 1 map ban do pha bo thay the demolished replaced'
+            },
+            {
+              use: 'Map · Xây mới & Chuyển đổi mục đích sử dụng',
+              tag: 'Map',
+              pattern: '[Công trình cũ] was converted into [công trình mới], while a new [X] was constructed next to [Y].',
+              example: 'The farmland was converted into a golf course, while a new hotel was constructed next to the beach.',
+              kw: 'task 1 map ban do xay moi chuyen doi converted constructed'
+            },
+            {
+              use: 'Map · Mở rộng, Giữ nguyên & Chỉ vị trí',
+              tag: 'Map',
+              pattern: '[Công trình A] was expanded / extended, whereas [Công trình B] remained unchanged.',
+              example: 'The main road was extended to the east, whereas the residential area in the south remained unchanged.',
+              kw: 'task 1 map ban do mo rong giu nguyen expanded unchanged vi tri'
+            },
+            {
+              use: 'Process · Mở bài & Tổng quan số bước',
+              tag: 'Process Intro',
+              pattern: 'The diagram illustrates how [sản phẩm] is produced. Overall, the process consists of [số] main stages, starting with [bước đầu] and ending with [bước cuối].',
+              example: 'The diagram illustrates how recycled paper is produced. Overall, the process consists of four main stages, starting with collecting waste paper and ending with producing clean rolls.',
+              kw: 'task 1 process quy trinh mo bai tong quan stages'
+            },
+            {
+              use: 'Process · Bước đầu tiên (nhớ dùng Bị động: is/are + V3)',
+              tag: 'Process',
+              tone: 'good',
+              pattern: 'At the first stage, [nguyên liệu] is / are collected and transported to [nơi xử lý].',
+              example: 'At the first stage, ripe coffee beans are harvested by hand and dried under the sun.',
+              note: 'Quy trình sản xuất bắt buộc dùng thể Bị động (is heated, are sorted, is mixed) ở thì Hiện tại đơn.',
+              kw: 'task 1 process quy trinh buoc dau bi dong passive'
+            },
+            {
+              use: 'Process · Nối bước kế tiếp cực mượt bằng "Once..."',
+              tag: 'Process 6.5+',
+              tone: 'good',
+              pattern: 'Once [nguyên liệu] has / have been [V3 bước A], it is / they are [V3 bước B].',
+              example: 'Once the plastic bottles have been washed and sorted, they are crushed into small pieces.',
+              kw: 'task 1 process quy trinh buoc tiep theo once after'
+            },
+            {
+              use: 'Process · Bước chuyển tiếp & Bước kết thúc',
+              tag: 'Process',
+              pattern: 'Following this, [bước kế tiếp]. Finally, the finished product is packaged and delivered to shops.',
+              example: 'Following this, the mixture is heated in a furnace. Finally, the finished bricks are packaged and delivered to construction sites.',
+              kw: 'task 1 process quy trinh buoc cuoi following this finally'
+            }
+          ]
+        }
+      ];
+
+      function norm(str) {
+        return (str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .trim();
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatPattern(text) {
+        return escapeHtml(text).replace(/\[([^\]]+)\]/g, '<span class="slot">[$1]</span>');
+      }
+
+      const tabsRoot = document.getElementById('main-tabs');
+      const contentRoot = document.getElementById('content-root');
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search');
+      const countEl = document.getElementById('result-count');
+      const emptyState = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filter');
+
+      let activeGroup = 'all';
+      let activeTopic = 'Tất cả';
+      let uid = 0;
+
+      const totalCount = GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+
+      // Render main filter tabs
+      function renderTabs() {
+        let html = `<button type="button" class="tab-btn" data-cat="all" aria-pressed="true">Tất cả <span class="cnt">${totalCount}</span></button>`;
+        for (const g of GROUPS) {
+          html += `<button type="button" class="tab-btn" data-cat="${g.id}" aria-pressed="false">${escapeHtml(g.tab)} <span class="cnt">${g.items.length}</span></button>`;
+        }
+        tabsRoot.innerHTML = html;
+      }
+
+      // Render all sections
+      function renderSections() {
+        const indexed = [];
+        let html = '';
+
+        for (const g of GROUPS) {
+          html += `<section class="group" data-group="${g.id}" aria-labelledby="gh-${g.id}">`;
+          html += `
+            <div class="group-head">
+              <div class="num" aria-hidden="true">${g.num}</div>
+              <h2 id="gh-${g.id}">${escapeHtml(g.title)}</h2>
+              <span class="group-sub">${escapeHtml(g.sub)}</span>
+            </div>
+          `;
+
+          if (g.topics) {
+            html += `<div class="sub-tabs" role="group" aria-label="Lọc theo chủ đề">`;
+            for (const t of g.topics) {
+              html += `<button type="button" class="sub-tab" data-topic="${escapeHtml(t)}" aria-pressed="${t === 'Tất cả'}">${escapeHtml(t)}</button>`;
+            }
+            html += `</div>`;
+          }
+
+          if (g.kind === 'frame') {
+            html += `<div class="rows">`;
+            for (const item of g.items) {
+              const id = `item-${++uid}`;
+              const toneClass = item.tone ? ` ${item.tone}` : '';
+              html += `
+                <article class="entry" data-id="${id}" data-cat="${g.id}">
+                  <div>
+                    <div class="entry-top">
+                      <span class="entry-use">${escapeHtml(item.use)}</span>
+                      <span class="tag${toneClass}">${escapeHtml(item.tag)}</span>
+                    </div>
+                    <p class="pattern" id="txt-${id}">${formatPattern(item.pattern)}</p>
+                    <p class="example"><b>Ví dụ:</b> ${escapeHtml(item.example)}</p>
+                    ${item.note ? `<p class="note-warn">${escapeHtml(item.note)}</p>` : ''}
+                  </div>
+                  <div class="copy-wrap">
+                    <button type="button" class="copy-btn" command="--copy" commandfor="txt-${id}" aria-label="Chép mẫu câu">Chép</button>
+                    <span class="copy-tip" role="status"></span>
+                  </div>
+                </article>
+              `;
+              indexed.push({
+                id,
+                cat: g.id,
+                topic: null,
+                haystack: norm([item.use, item.tag, item.pattern, item.example, item.note, item.kw].join(' '))
+              });
+            }
+            html += `</div>`;
+          } else if (g.kind === 'para') {
+            html += `<div class="para-grid">`;
+            for (const item of g.items) {
+              const id = `item-${++uid}`;
+              html += `
+                <div class="para-card" data-id="${id}" data-cat="${g.id}">
+                  <div>
+                    <div class="para-basic">Đổi từ: <del>${escapeHtml(item.basic)}</del></div>
+                    <div class="para-swap" id="txt-${id}">${escapeHtml(item.swap)}</div>
+                    <div class="para-vi">${escapeHtml(item.vi)}</div>
+                  </div>
+                  <div class="copy-wrap">
+                    <button type="button" class="copy-btn" command="--copy" commandfor="txt-${id}" aria-label="Chép cụm đổi từ">Chép</button>
+                    <span class="copy-tip" role="status"></span>
+                  </div>
+                </div>
+              `;
+              indexed.push({
+                id,
+                cat: g.id,
+                topic: null,
+                haystack: norm([item.basic, item.swap, item.vi, item.kw].join(' '))
+              });
+            }
+            html += `</div>`;
+          } else if (g.kind === 'phrase') {
+            html += `<div class="phrase-grid">`;
+            for (const item of g.items) {
+              const id = `item-${++uid}`;
+              html += `
+                <div class="phrase-card" data-id="${id}" data-cat="${g.id}" data-topic="${escapeHtml(item.topic)}">
+                  <div>
+                    <div class="phrase-en" id="txt-${id}">${escapeHtml(item.en)}</div>
+                    <div class="phrase-vi">${escapeHtml(item.vi)}</div>
+                    <span class="phrase-cat">${escapeHtml(item.topic)}</span>
+                  </div>
+                  <div class="copy-wrap">
+                    <button type="button" class="copy-btn" command="--copy" commandfor="txt-${id}" aria-label="Chép cụm từ">Chép</button>
+                    <span class="copy-tip" role="status"></span>
+                  </div>
+                </div>
+              `;
+              indexed.push({
+                id,
+                cat: g.id,
+                topic: item.topic,
+                haystack: norm([item.en, item.vi, item.topic, item.kw].join(' '))
+              });
+            }
+            html += `</div>`;
+          }
+
+          html += `</section>`;
+        }
+
+        contentRoot.innerHTML = html;
+        return indexed;
+      }
+
+      renderTabs();
+      const indexedItems = renderSections();
+      const domById = new Map();
+      contentRoot.querySelectorAll('[data-id]').forEach((el) => domById.set(el.dataset.id, el));
+      const groupEls = Array.from(contentRoot.querySelectorAll('.group'));
+
+      function applyFilter() {
+        const q = norm(searchInput.value);
+        clearBtn.classList.toggle('visible', q.length > 0);
+        const words = q ? q.split(/\s+/) : [];
+
+        let visibleTotal = 0;
+        const groupCounts = {};
+
+        for (const item of indexedItems) {
+          const catOk = activeGroup === 'all' || item.cat === activeGroup;
+          const topicOk = item.cat !== 'phrases' || activeTopic === 'Tất cả' || item.topic === activeTopic;
+          const qOk = words.length === 0 || words.every((w) => item.haystack.includes(w));
+          const show = catOk && topicOk && qOk;
+          const el = domById.get(item.id);
+          if (el) el.hidden = !show;
+          if (show) {
+            visibleTotal++;
+            groupCounts[item.cat] = (groupCounts[item.cat] || 0) + 1;
+          }
+        }
+
+        for (const g of groupEls) {
+          g.hidden = !groupCounts[g.dataset.group];
+        }
+
+        countEl.textContent = `${visibleTotal} mẫu`;
+        emptyState.hidden = visibleTotal > 0;
+      }
+
+      tabsRoot.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        activeGroup = btn.dataset.cat;
+        tabsRoot.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        // Read optional ?tab= and ?q= query params from Dashboard shortcuts
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get('tab');
+      const initQ = params.get('q');
+      if (initTab && GROUPS.some((g) => g.id === initTab)) {
+        activeGroup = initTab;
+        tabsRoot.querySelectorAll('.tab-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.cat === activeGroup));
+        });
+      }
+      if (initQ) {
+        searchInput.value = initQ;
+      }
+
+      applyFilter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      contentRoot.addEventListener('click', (e) => {
+        const sub = e.target.closest('.sub-tab');
+        if (!sub) return;
+        activeTopic = sub.dataset.topic;
+        contentRoot.querySelectorAll('.sub-tab').forEach((b) => b.setAttribute('aria-pressed', String(b === sub)));
+        // Read optional ?tab= and ?q= query params from Dashboard shortcuts
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get('tab');
+      const initQ = params.get('q');
+      if (initTab && GROUPS.some((g) => g.id === initTab)) {
+        activeGroup = initTab;
+        tabsRoot.querySelectorAll('.tab-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.cat === activeGroup));
+        });
+      }
+      if (initQ) {
+        searchInput.value = initQ;
+      }
+
+      applyFilter();
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+        // Read optional ?tab= and ?q= query params from Dashboard shortcuts
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get('tab');
+      const initQ = params.get('q');
+      if (initTab && GROUPS.some((g) => g.id === initTab)) {
+        activeGroup = initTab;
+        tabsRoot.querySelectorAll('.tab-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.cat === activeGroup));
+        });
+      }
+      if (initQ) {
+        searchInput.value = initQ;
+      }
+
+      applyFilter();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeGroup = 'all';
+        activeTopic = 'Tất cả';
+        tabsRoot.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === 'all')));
+        contentRoot.querySelectorAll('.sub-tab').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === 'Tất cả')));
+        // Read optional ?tab= and ?q= query params from Dashboard shortcuts
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get('tab');
+      const initQ = params.get('q');
+      if (initTab && GROUPS.some((g) => g.id === initTab)) {
+        activeGroup = initTab;
+        tabsRoot.querySelectorAll('.tab-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.cat === activeGroup));
+        });
+      }
+      if (initQ) {
+        searchInput.value = initQ;
+      }
+
+      applyFilter();
+      });
+
+      // Read optional ?tab= and ?q= query params from Dashboard shortcuts
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get('tab');
+      const initQ = params.get('q');
+      if (initTab && GROUPS.some((g) => g.id === initTab)) {
+        activeGroup = initTab;
+        tabsRoot.querySelectorAll('.tab-btn').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.cat === activeGroup));
+        });
+      }
+      if (initQ) {
+        searchInput.value = initQ;
+      }
+
+      applyFilter();
+
+      // Copy logic with fallback for file://
+      const timers = new WeakMap();
+      let lastMsg = '';
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0;pointer-events:none';
+        document.body.appendChild(field);
+        field.select();
+        field.setSelectionRange(0, text.length);
+        try { return document.execCommand('copy'); } catch { return false; }
+        finally {
+          field.remove();
+          if (prev && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+        }
+      }
+
+      function report(btn, ok) {
+        const tip = btn.nextElementSibling;
+        clearTimeout(timers.get(btn));
+        btn.removeAttribute('data-copied');
+        btn.removeAttribute('data-failed');
+        let msg = ok ? 'Đã chép' : 'Lỗi';
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        if (tip) tip.textContent = '';
+        void btn.offsetWidth;
+        btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { if (tip) tip.textContent = msg; });
+        timers.set(btn, setTimeout(() => {
+          btn.removeAttribute('data-copied');
+          btn.removeAttribute('data-failed');
+          if (tip) tip.textContent = '';
+        }, 1500));
+      }
+
+      async function runCopy(btn, target) {
+        const text = target ? target.innerText.trim() : '';
+        if (!text) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            report(btn, true);
+            return;
+          }
+          throw new Error('fallback');
+        } catch {
+          report(btn, legacyCopy(text));
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (e) => {
+          if (e.command === '--copy') runCopy(e.source, e.target);
+        }, true);
+      } else {
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented) return;
+          const btn = e.target.closest('button[command="--copy"]');
+          if (!btn) return;
+          runCopy(btn, document.getElementById(btn.getAttribute('commandfor')));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
